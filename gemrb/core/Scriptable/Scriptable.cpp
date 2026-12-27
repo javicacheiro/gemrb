@@ -460,15 +460,12 @@ void Scriptable::ClearActions(int skipFlags)
 			ReleaseCurrentAction();
 		}
 
-		for (unsigned int i = 0; i < actionQueue.size(); i++) {
-			Holder<Action> aC = actionQueue.front();
-			if (skipFlags == 1 && aC->flags & ACF_OVERRIDE) continue;
-			if (skipFlags == 2 && actionflags[aC->actionID] & AF_IWD2_OVERRIDE) continue;
-			if (skipFlags == 3 && aC == CurrentAction && savedCurrentAction) continue;
-
-			actionQueue.pop_front();
-			i--;
-		}
+		actionQueue.remove_if([&](const Holder<Action>& aC) {
+			if (skipFlags == 1 && aC->flags & ACF_OVERRIDE) return false;
+			if (skipFlags == 2 && actionflags[aC->actionID] & AF_IWD2_OVERRIDE) return false;
+			if (skipFlags == 3 && aC == CurrentAction && savedCurrentAction) return false;
+			return true;
+		});
 	}
 	if (savedCurrentAction) return;
 

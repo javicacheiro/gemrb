@@ -636,21 +636,21 @@ static int fx_prayer(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 		value = 1;
 	}
 
-	target->ToHit.HandleFxBonus(value, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(value, false);
 	// bonus to all saves
-	HandleSaveBoni(target, value, fx->TimingMode);
+	HandleSaveBoni(target, value, FX_DURATION_INSTANT_LIMITED);
 
 	return FX_APPLIED;
 }
 //0xf5
-static int fx_curse(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_curse(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_curse(%2d): Type: %d", fx->Opcode, fx->Parameter2);
 	if (target->SetSpellState(SS_BADPRAYER)) return FX_NOT_APPLIED;
 	EXTSTATE_SET(EXTSTATE_PRAYER_BAD);
-	target->ToHit.HandleFxBonus(-1, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(-1, false);
 	// bonus to all saves
-	HandleSaveBoni(target, -1, fx->TimingMode);
+	HandleSaveBoni(target, -1, FX_DURATION_INSTANT_LIMITED);
 	return FX_APPLIED;
 }
 
@@ -771,20 +771,20 @@ static int fx_recitation(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 		value = 2;
 	}
 
-	target->ToHit.HandleFxBonus(value, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(value, false);
 	// bonus to all saves
-	HandleSaveBoni(target, value, fx->TimingMode);
+	HandleSaveBoni(target, value, FX_DURATION_INSTANT_LIMITED);
 	return FX_APPLIED;
 }
 //0xfa RecitationBad
-static int fx_recitation_bad(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_recitation_bad(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_recitation(%2d): Type: %d", fx->Opcode, fx->Parameter2);
 	if (target->SetSpellState(SS_BADRECIT)) return FX_NOT_APPLIED;
 	EXTSTATE_SET(EXTSTATE_REC_BAD);
-	target->ToHit.HandleFxBonus(-2, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(-2, false);
 	// bonus to all saves
-	HandleSaveBoni(target, -2, fx->TimingMode);
+	HandleSaveBoni(target, -2, FX_DURATION_INSTANT_LIMITED);
 	return FX_APPLIED;
 }
 //0xfb LichTouch (how)
@@ -1615,7 +1615,7 @@ static int fx_turn_undead2(Scriptable* Owner, Actor* target, Effect* fx)
 				target->AddTrigger(TriggerEntry(trigger_turnedby, Owner->GetGlobalID()));
 				displaymsg->DisplayStringName(core->GetString(ieStrRef::REBUKED), GUIColors::WHITE, target);
 			}
-			target->AC.HandleFxBonus(-2, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+			target->AC.HandleFxBonus(-2, false);
 			break;
 		case 2: //destroy
 			if (fx->FirstApply) {
@@ -2030,14 +2030,14 @@ static int fx_hopelessness(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 }
 
 //401 ProtectionFromEvil
-static int fx_protection_from_evil(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_protection_from_evil(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_protection_from_evil(%2d)", fx->Opcode);
 	//
 	if (target->SetSpellState(SS_PROTFROMEVIL)) return FX_APPLIED;
 	target->AddPortraitIcon(PI::PROTFROMEVIL);
 	//+2 to all saving throws and AC
-	HandleSaveBoni(target, 2, fx->TimingMode);
+	HandleSaveBoni(target, 2, FX_DURATION_INSTANT_LIMITED);
 	target->AC.SetDeflectionBonus(2, 0);
 
 	// immunity to control is handled in fx_control
@@ -2377,7 +2377,7 @@ static int fx_barkskin(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 	} else {
 		bonus = 3;
 	}
-	target->AC.HandleFxBonus(bonus, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->AC.HandleFxBonus(bonus, false);
 
 	if (core->HasFeature(GFFlags::ENHANCED_EFFECTS)) {
 		target->AddPortraitIcon(PI::BARKSKIN);
@@ -2611,7 +2611,7 @@ static int fx_aegis(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 	STAT_ADD(IE_RESISTMAGIC, 3);
 
 	//saving throws
-	HandleSaveBoni(target, 2, fx->TimingMode);
+	HandleSaveBoni(target, 2, FX_DURATION_INSTANT_LIMITED);
 
 	if (fx->FirstApply) {
 		fx->Parameter1 = 8;
@@ -2631,13 +2631,13 @@ static int fx_aegis(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 }
 
 //427 ExecutionerEyes
-static int fx_executioner_eyes(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_executioner_eyes(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_executioner_eyes(%2d)", fx->Opcode);
 	if (target->SetSpellState(SS_EXECUTIONER)) return FX_APPLIED;
 
 	STAT_ADD(IE_CRITICALHITBONUS, 4);
-	target->ToHit.HandleFxBonus(4, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(4, false);
 
 	if (core->HasFeature(GFFlags::ENHANCED_EFFECTS)) {
 		target->AddPortraitIcon(PI::EXECUTIONER);
@@ -2718,7 +2718,7 @@ static int fx_energy_drain(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 	//if there is another energy drain effect (level drain), add them up
 	STAT_ADD(IE_LEVELDRAIN, fx->Parameter1);
 	// bonus to all saves
-	HandleSaveBoni(target, -signed(fx->Parameter1), fx->TimingMode);
+	HandleSaveBoni(target, -signed(fx->Parameter1), FX_DURATION_INSTANT_LIMITED);
 	STAT_SUB(IE_MAXHITPOINTS, fx->Parameter1 * 5);
 	return FX_APPLIED;
 }
@@ -2834,7 +2834,7 @@ static int fx_day_blindness(Scriptable* Owner, Actor* target, Effect* fx)
 	target->AddPortraitIcon(PI::DAYBLINDNESS);
 
 	//saving throw penalty (bigger is better in iwd2)
-	HandleSaveBoni(target, -penalty, fx->TimingMode);
+	HandleSaveBoni(target, -penalty, FX_DURATION_INSTANT_LIMITED);
 
 	target->ToHit.HandleFxBonus(-penalty, false);
 
@@ -2881,7 +2881,7 @@ static int fx_disguise(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 }
 
 //438 HeroicInspiration
-static int fx_heroic_inspiration(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_heroic_inspiration(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_heroic_inspiration(%2d)", fx->Opcode);
 
@@ -2892,7 +2892,7 @@ static int fx_heroic_inspiration(Scriptable* /*Owner*/, Actor* target, Effect* f
 	STAT_ADD(IE_DAMAGEBONUS, 1);
 	STAT_ADD(IE_HITBONUS, 1);
 	//+1 to all saves
-	HandleSaveBoni(target, 1, fx->TimingMode);
+	HandleSaveBoni(target, 1, FX_DURATION_INSTANT_LIMITED);
 
 	return FX_APPLIED;
 }
@@ -2988,11 +2988,11 @@ static int fx_tenser_transformation(Scriptable* /*Owner*/, Actor* target, Effect
 		BASE_ADD(IE_HITPOINTS, fx->Parameter3); // FIXME: permanent
 	}
 
-	target->AC.HandleFxBonus(4, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->AC.HandleFxBonus(4, false);
 	// FIXME: should actually increase the base, so extra attacks can be gained
 	// but then the effect would be permanent and Actor::GetNumberOfAttacks doesn't handle effects yet
-	target->ToHit.HandleFxBonus(fx->CasterLevel / 2, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
-	HandleBonus(target, IE_SAVEFORTITUDE, 5, fx->TimingMode);
+	target->ToHit.HandleFxBonus(fx->CasterLevel / 2, false);
+	HandleBonus(target, IE_SAVEFORTITUDE, 5, FX_DURATION_INSTANT_LIMITED);
 	STAT_ADD(IE_MAXHITPOINTS, fx->Parameter3);
 	STAT_ADD(IE_STR, fx->Parameter4);
 	STAT_ADD(IE_CON, fx->Parameter5);
@@ -3015,13 +3015,13 @@ static int fx_slippery_mind(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/
 }
 
 //446 SmiteEvil
-static int fx_smite_evil(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_smite_evil(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_smite_evil(%2d)", fx->Opcode);
 	target->SetSpellState(SS_SMITEEVIL);
 	int chrmod = target->GetAbilityBonus(IE_CHR);
 	if (chrmod > 0) {
-		target->ToHit.HandleFxBonus(chrmod, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+		target->ToHit.HandleFxBonus(chrmod, false);
 	}
 	STAT_ADD(IE_DAMAGEBONUS, target->GetPaladinLevel());
 	return FX_APPLIED;
@@ -3051,12 +3051,12 @@ static int fx_restoration(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 }
 
 //448 AlicornLance
-static int fx_alicorn_lance(Scriptable* /*Owner*/, Actor* target, Effect* fx)
+static int fx_alicorn_lance(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_alicorn_lance(%2d)", fx->Opcode);
 	if (target->SetSpellState(SS_ALICORNLANCE)) return FX_APPLIED;
 	////target->AddPortraitIcon(PI::ALICORN); //no portrait icon
-	target->AC.HandleFxBonus(-2, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->AC.HandleFxBonus(-2, false);
 	//color glow
 	if (core->HasFeature(GFFlags::ENHANCED_EFFECTS)) {
 		target->SetColorMod(0xff, RGBModifier::ADD, 1, Color(0xb9, 0xb9, 0xb9, 0));
@@ -3190,7 +3190,7 @@ static int fx_bane(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 		target->SetColorMod(0xff, RGBModifier::ADD, 20, Color(0, 0, 0x80, 0));
 	}
 	int mod = signed(fx->Parameter1);
-	target->ToHit.HandleFxBonus(-mod, fx->TimingMode == FX_DURATION_INSTANT_PERMANENT);
+	target->ToHit.HandleFxBonus(-mod, false);
 	STAT_ADD(IE_MORALEBREAK, -mod);
 	return FX_APPLIED;
 }

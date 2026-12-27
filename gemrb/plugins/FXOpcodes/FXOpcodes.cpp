@@ -4583,7 +4583,7 @@ int fx_casting_glow(Scriptable* Owner, Actor* target, Effect* fx)
 {
 	if (fx->Parameter2 < gamedata->castingGlows.size()) {
 		// check if we're in SpellCastEffect mode for iwd2
-		ResRef& animRef = gamedata->castingGlows[fx->Parameter2];
+		ResRef animRef = gamedata->castingGlows[fx->Parameter2];
 		if (fx->Parameter4) {
 			animRef = gamedata->castingHits[fx->Parameter2];
 		}

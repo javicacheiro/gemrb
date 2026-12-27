@@ -258,6 +258,7 @@ void VEFObject::LoadVEF(DataStream* stream)
 	for (i = 0; i < count2; i++) {
 		ReadEntry(stream);
 	}
+	delete stream;
 }
 
 ScriptedAnimation* VEFObject::GetSingleObject()

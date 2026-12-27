@@ -2682,6 +2682,9 @@ static int fx_projectile_use_effect_list(Scriptable* Owner, Actor* target, Effec
 		return FX_NOT_APPLIED;
 	}
 	const Spell* splBase = gamedata->GetSpell(fx->Resource);
+	if (!splBase) {
+		return FX_NOT_APPLIED;
+	}
 	Spell spl(*splBase);
 	//create projectile from known spellheader
 	//cannot get the projectile from the spell

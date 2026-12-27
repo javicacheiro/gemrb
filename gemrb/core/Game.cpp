@@ -1652,10 +1652,13 @@ void Game::UpdateScripts()
 	if (eventHandler) {
 		if (!eventTimer) {
 			keepTimedEvent = false;
-			eventHandler();
+			// the handler can set a new event
+			EventHandler handler = std::move(eventHandler);
 			eventHandler = nullptr;
+			handler();
+		} else {
+			eventTimer--;
 		}
-		eventTimer--;
 	}
 
 	if (EveryoneDead()) {

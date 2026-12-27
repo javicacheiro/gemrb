@@ -9371,10 +9371,10 @@ int Actor::RestoreSpellLevel(ieDword maxlevel, ieDword type)
 			break;
 		default:
 			//allow any (including innates)
-			typemask = ~0;
+			typemask = 0;
 	}
 	for (int i = maxlevel; i > 0; i--) {
-		CREMemorizedSpell* cms = spellbook.FindUnchargedSpell(typemask, maxlevel);
+		CREMemorizedSpell* cms = spellbook.FindUnchargedSpell(typemask, i);
 		if (cms) {
 			spellbook.ChargeSpell(cms);
 			return i;

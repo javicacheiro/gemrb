@@ -13505,7 +13505,12 @@ bool GUIScript::ExecString(const std::string& string, bool feedback)
 		PyErr_Fetch(&ptype, &pvalue, &ptraceback);
 
 		//Get error message
-		String errorString = PyString_AsStringObj(pvalue);
+		PyObject* pstring = PyObject_Str(pvalue ? pvalue : ptype);
+		String errorString;
+		if (pstring) {
+			errorString = PyString_AsStringObj(pstring);
+			Py_DECREF(pstring);
+		}
 		if (displaymsg) {
 			displaymsg->DisplayString(u"Error: " + errorString, GUIColors::RED, nullptr);
 		} else {
@@ -13513,7 +13518,7 @@ bool GUIScript::ExecString(const std::string& string, bool feedback)
 		}
 
 		Py_DECREF(ptype);
-		Py_DECREF(pvalue);
+		Py_XDECREF(pvalue);
 		Py_XDECREF(ptraceback);
 	}
 	PyErr_Clear();

@@ -8953,10 +8953,11 @@ usability flags vs. actor's stats (alignment, class, race, kit etc.)\n\
 
 static PyObject* GemRB_CanUseItemType(PyObject* /*self*/, PyObject* args)
 {
-	int SlotType, globalID, Equipped;
+	int SlotType;
+	int globalID = 0;
+	int Equipped = 0;
 	PyObject* cstr = nullptr;
 
-	globalID = 0;
 	PARSE_ARGS(args, "iO|ii", &SlotType, &cstr, &globalID, &Equipped);
 
 	ResRef ItemName = ResRefFromPy(cstr);

@@ -195,6 +195,8 @@ TileMap* WEDImporter::GetTileMap(TileMap* tm) const
 
 void WEDImporter::GetDoorPolygonCount(ieWord count, ieDword offset)
 {
+	if (!count) return;
+
 	ieDword basecount = offset - PolygonsOffset;
 	if (basecount % WED_POLYGON_SIZE) {
 		basecount += WED_POLYGON_SIZE;

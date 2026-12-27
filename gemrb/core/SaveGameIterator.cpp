@@ -342,7 +342,7 @@ Holder<SaveGame> SaveGameIterator::BuildSaveGame(std::string slotname)
 void SaveGameIterator::PruneQuickSave(StringView folder) const
 {
 	auto FormatQuickSavePath = [folder](int i) {
-		return fmt::format(FMT_STRING("{}{}{}{:09d}-{}"), core->config.SavePath, SaveDir(), SPathDelimiter, i, folder);
+		return PathJoin(core->config.SavePath, SaveDir(), fmt::format(FMT_STRING("{:09d}-{}"), i, folder));
 	};
 
 	//storing the quicksave ages in an array
@@ -374,8 +374,8 @@ void SaveGameIterator::PruneQuickSave(StringView folder) const
 	//shift paths, always do this, because they are aging
 	size = myslots.size();
 	for (size_t i = size; i > 0; i--) {
-		std::string from = FormatQuickSavePath(myslots[i]);
-		std::string to = FormatQuickSavePath(myslots[i] + 1);
+		std::string from = FormatQuickSavePath(myslots[i - 1]);
+		std::string to = FormatQuickSavePath(myslots[i - 1] + 1);
 		int errnum = rename(from.c_str(), to.c_str());
 		if (errnum) {
 			error("SaveGameIterator", "Rename error {} when pruning quicksaves!", errnum);

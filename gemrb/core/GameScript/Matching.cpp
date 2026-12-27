@@ -661,7 +661,7 @@ Targets* ClosestEnemySummoned(const Scriptable* origin, Targets* parameters, int
 			}
 		}
 		actor = tmp;
-		t = parameters->GetNextTarget(m, ST_ACTOR);
+		break;
 	}
 	parameters->Clear();
 	parameters->AddTarget(actor, 0, ga_flags);

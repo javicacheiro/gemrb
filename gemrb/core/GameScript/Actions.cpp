@@ -722,10 +722,7 @@ void GameScript::MoveGlobalsTo(Scriptable* /*Sender*/, Holder<Action> parameters
 		}
 		//update the target's area to the destination
 		tar->AreaName = parameters->resref1Parameter;
-		//if the destination area is currently loaded, move the actor there now
-		if (game->FindMap(tar->AreaName)) {
-			MoveBetweenAreasCore(tar, parameters->resref1Parameter, parameters->pointParameter, -1, true);
-		}
+		MoveBetweenAreasCore(tar, parameters->resref1Parameter, parameters->pointParameter, -1, true);
 	}
 }
 

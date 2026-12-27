@@ -2878,7 +2878,7 @@ int GameScript::AreaStartsWith(Scriptable* Sender, const Trigger* parameters)
 	} else {
 		arearesref = "ar30"; //InWatchersKeep
 	}
-	if (arearesref == tar->GetCurrentArea()->GetScriptRef()) {
+	if (tar->GetCurrentArea()->GetScriptRef().BeginsWith(arearesref)) {
 		return 1;
 	}
 	return 0;

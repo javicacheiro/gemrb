@@ -1283,15 +1283,15 @@ void Projectile::SecondaryTarget()
 		//we already got one target affected in the AOE, this flag says
 		//that was enough (the GemRB extension can repeat this a random time (x d y)
 		if (Extension->AFlags & PAF_AFFECT_ONE) {
-			if (extensionTargetCount <= 0) {
-				break;
-			}
 			//if target counting is per HD and this target is an actor, use the xp level field
 			//otherwise count it as one
 			if (Extension->APFlags & APF_COUNT_HD) {
 				extensionTargetCount -= actor->GetXPLevel(true);
 			} else {
 				extensionTargetCount--;
+			}
+			if (extensionTargetCount <= 0) {
+				break;
 			}
 		}
 	}

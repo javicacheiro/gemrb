@@ -1390,7 +1390,7 @@ def SetupActionButton (pc, action, btn, i, pcStats, invInfo):
 			if item:
 				# MISC3H (horn of blasting) is not displayed when it is out of usages
 				header = pcStats["QuickItemHeaders"][tmp]
-				usages = item["Usages" + str(header)]
+				usages = GetItemUsages (item, header)
 				# I don't like this feature, if the goal is full IE compatibility
 				# make the next two lines conditional on usages != 0
 				# SetItemIcon parameter needs header + 6 to display extended header icons
@@ -1623,7 +1623,7 @@ def SetWeaponButton (btn, action, pc, pcStats, invInfo):
 	# F-keys start at 1 and there's one button before the weapons
 	btn.SetItemIcon (item["ItemResRef"], 4, 2 if item["Flags"] & IE_INV_ITEM_IDENTIFIED else 1, weaponNumber + 1 + 1, item2ResRef)
 	if pcStats:
-		SetItemText (btn, item["Usages" + str(pcStats["QuickWeaponHeaders"][weaponNumber])], True)
+		SetItemText (btn, GetItemUsages (item, pcStats["QuickWeaponHeaders"][weaponNumber]), True)
 	else:
 		SetItemText (btn, 0, True)
 
@@ -1650,7 +1650,7 @@ def SetOffHandButton (btn, pc, pcStats, magicSlot, usedSlot, fistSlot):
 		btn.SetItemIcon (item["ItemResRef"], 4, 2 if item["Flags"] & IE_INV_ITEM_IDENTIFIED else 1, 2)
 		if pcStats and offhandSlot in pcStats["QuickWeaponSlots"]:
 			qwIdx = pcStats["QuickWeaponSlots"].index(offhandSlot)
-			SetItemText (btn, item["Usages" + str(pcStats["QuickWeaponHeaders"][qwIdx])], True)
+			SetItemText (btn, GetItemUsages (item, pcStats["QuickWeaponHeaders"][qwIdx]), True)
 		else:
 			SetItemText (btn, 0, True)
 		btn.EnableBorder (0, True)
@@ -1661,6 +1661,10 @@ def SetOffHandButton (btn, pc, pcStats, magicSlot, usedSlot, fistSlot):
 	else:
 		btn.SetBAM ("stonshil", 0, 0)
 	return state
+
+def GetItemUsages (item, header):
+	"""Returns the charges used by the ability; only the first 3 have their own."""
+	return item["Usages" + str(header if header < 3 else 0)]
 
 def SetActionLevel (level):
 	GemRB.SetVar ("ActionLevel", level)

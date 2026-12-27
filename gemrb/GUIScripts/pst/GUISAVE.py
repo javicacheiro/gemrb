@@ -267,6 +267,7 @@ def ConfirmedSaveGame ():
 	Pos = GemRB.GetVar ("TopIndex") + GemRB.GetVar ("SaveIdx")
 	Label = Window.GetControl (1)
 	Slotname = Label.QueryText ()
+	Slotname = Slotname.replace ("/", "|") # can't have path separators in the name
 
 	# Empty save name. We can get here if user presses Enter key
 	if Slotname == "":

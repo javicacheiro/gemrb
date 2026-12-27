@@ -799,7 +799,7 @@ void IniSpawn::SpawnGroup(SpawnEntry& event) const
 	}
 
 	for (auto& critter : event.critters) {
-		if (!Schedule(critter.TimeOfDay, event.lastSpawndate)) {
+		if (!Schedule(critter.TimeOfDay, gameTime)) {
 			continue;
 		}
 		for (int j = 0; j < critter.SpawnCount; ++j) {

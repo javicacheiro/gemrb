@@ -1986,7 +1986,7 @@ Actor* GetNearestEnemyOf(const Map* map, const Actor* origin, int whoseeswho)
 			}
 		}
 		if (whoseeswho & ORIGIN_SEES_ENEMY) {
-			if (!CanSee(ac, origin, true, GA_NO_DEAD | GA_NO_UNSCHEDULED)) {
+			if (!CanSee(origin, ac, true, GA_NO_DEAD | GA_NO_UNSCHEDULED)) {
 				continue;
 			}
 		}
@@ -2022,7 +2022,7 @@ Actor* GetNearestOf(const Map* map, const Actor* origin, int whoseeswho)
 			}
 		}
 		if (whoseeswho & ORIGIN_SEES_ENEMY) {
-			if (!CanSee(ac, origin, true, GA_NO_DEAD | GA_NO_UNSCHEDULED)) {
+			if (!CanSee(origin, ac, true, GA_NO_DEAD | GA_NO_UNSCHEDULED)) {
 				continue;
 			}
 		}

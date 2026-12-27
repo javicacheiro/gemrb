@@ -813,7 +813,8 @@ int GAMImporter::PutHeader(DataStream* stream, const Game* game) const
 			stream->WriteDword(game->ControlStatus);
 			stream->WriteDword(game->Expansion);
 			stream->WriteDword(FamiliarsOffset);
-			if (SavedLocCount || game->version == GAMVersion::BG2 || game->version == GAMVersion::TOB) {
+			// iwd2 stores the HoF mode here
+			if (SavedLocCount || game->version == GAMVersion::BG2 || game->version == GAMVersion::TOB || game->version == GAMVersion::IWD2) {
 				stream->WriteDword(SavedLocOffset);
 			} else {
 				stream->WriteDword(0);

@@ -135,7 +135,7 @@ bool Highlightable::TryBashLock(Actor* actor, ieWord lockDifficulty, HCStrings f
 {
 	// Get the strength bonus against lock difficulty
 	int bonus;
-	unsigned int roll;
+	int roll;
 	ieWord adjLockDiff = lockDifficulty;
 
 	if (core->HasFeature(GFFlags::RULES_3ED)) {

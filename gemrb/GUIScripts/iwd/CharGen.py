@@ -401,7 +401,7 @@ def SetCharacterDescription():
 					TextArea.Append ("%\n")
 
 		if DruidSpell != "*":
-			RacialEnemy = GemRB.GetVar ("RacialEnemyIndex") + GemRB.GetVar ("RacialEnemy") - 1
+			RacialEnemy = (GemRB.GetVar ("RacialEnemyIndex") or 0) + (GemRB.GetVar ("RacialEnemy") or 0) - 1
 			if RacialEnemy != -1:
 				TextArea.Append ("\n")
 				TextArea.Append (15982)

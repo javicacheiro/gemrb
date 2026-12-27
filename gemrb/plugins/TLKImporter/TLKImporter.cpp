@@ -302,7 +302,7 @@ String TLKImporter::ResolveTags(const String& source)
 
 	ieVariable Token;
 	String dest;
-	for (size_t i = 0; source[i]; i++) {
+	for (size_t i = 0; i < strLen && source[i]; i++) {
 		auto srcch = source[i];
 		if (srcch == u'<') {
 			i = mystrncpy(Token, i + 1, u'>');

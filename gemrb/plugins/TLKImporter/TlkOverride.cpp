@@ -75,8 +75,7 @@ strret_t CTlkOverride::GetLength(strpos_t offset)
 			length += SEGMENT_SIZE;
 		}
 	} while (tmp != DataStream::InvalidPos);
-	buffer[SEGMENT_SIZE - 1] = 0;
-	length += strlen(buffer);
+	length += strnlen(buffer, SEGMENT_SIZE);
 	return length;
 }
 
@@ -134,7 +133,8 @@ ieStrRef CTlkOverride::UpdateString(ieStrRef strref, const String& string)
 		length -= seglen;
 		memoffset += seglen;
 		backp = offset;
-		tot_str->Seek(SEGMENT_SIZE - seglen, GEM_CURRENT_POS);
+		tot_str->WriteFilling(SEGMENT_SIZE - seglen);
+		tot_str->Seek(0, GEM_CURRENT_POS); // needed when switching from writing to reading
 		tot_str->ReadScalar<strpos_t, int32_t>(offset);
 
 		//end of string

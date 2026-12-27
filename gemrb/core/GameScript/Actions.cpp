@@ -4582,8 +4582,8 @@ void GameScript::DropInventoryEX(Scriptable* Sender, Holder<Action> parameters)
 	Map* area = tar->GetCurrentArea();
 	while (x--) {
 		if (!parameters->resref0Parameter.IsEmpty()) {
-			const ResRef& itemRef = inv->GetSlotItem(x)->ItemResRef;
-			if (itemRef == parameters->resref0Parameter) {
+			const CREItem* item = inv->GetSlotItem(x);
+			if (!item || item->ItemResRef == parameters->resref0Parameter) {
 				continue;
 			}
 		}

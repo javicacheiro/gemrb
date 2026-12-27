@@ -177,6 +177,10 @@ int SDL20VideoDriver::CreateSDLDisplay(const char* title, bool vsync)
 	}
 
 	renderer = SDL_CreateRenderer(window, -1, rendererFlags);
+	if (renderer == NULL) {
+		Log(ERROR, "SDL 2 Driver", "couldnt create renderer: {}", SDL_GetError());
+		return GEM_ERROR;
+	}
 
 	// Moved this here to fix a weird rendering issue
 
@@ -189,11 +193,6 @@ int SDL20VideoDriver::CreateSDLDisplay(const char* title, bool vsync)
 	SDL_RendererInfo info;
 	SDL_GetRendererInfo(renderer, &info);
 	Log(DEBUG, "SDL20Video", "Renderer: {}", info.name);
-
-	if (renderer == NULL) {
-		Log(ERROR, "SDL 2 Driver", "couldnt create renderer: {}", SDL_GetError());
-		return GEM_ERROR;
-	}
 
 #if USE_OPENGL_BACKEND
 	// glGetString can return null, fmt doesn't support const unsigned char* and std::string can handle neither

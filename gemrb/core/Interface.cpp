@@ -3023,6 +3023,7 @@ int Interface::CanUseItemType(int slottype, const Item* item, const Actor* actor
 
 int Interface::CheckItemType(const Item* item, int slotType) const
 {
+	if (item->ItemType >= slotmatrix.size()) return 0;
 	return slotmatrix[item->ItemType] & slotType;
 }
 

@@ -171,7 +171,8 @@ GemMarkupParser::ParseState
 				switch (*it) {
 					case ']':
 						if (token == u"color") {
-							context.pop();
+							// keep the base attributes in case of unbalanced tags
+							if (context.size() > 1) context.pop();
 						} else if (token == u"cap") {
 							attributes.SwapFonts();
 							//align = 0;

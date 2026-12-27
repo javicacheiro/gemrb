@@ -2964,7 +2964,7 @@ static inline void applyMod(const Color& src, Color& dest, const RGBModifier& mo
 			dest.g = ((unsigned int) src.g * (256 * 256 + phase * mod.rgb.g - 256 * phase)) >> 16;
 			dest.b = ((unsigned int) src.b * (256 * 256 + phase * mod.rgb.b - 256 * phase)) >> 16;
 		} else if (mod.type == RGBModifier::BRIGHTEN) {
-			unsigned int r = src.r + (256 * 256 + phase * mod.rgb.r - 256 * phase);
+			unsigned int r = src.r * (256 * 256 + phase * mod.rgb.r - 256 * phase);
 			if (r & (~0x7FFFF)) r = 0x7FFFF;
 			dest.r = r >> 11;
 

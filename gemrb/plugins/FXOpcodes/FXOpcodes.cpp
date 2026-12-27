@@ -6241,11 +6241,12 @@ int fx_leveldrain_modifier(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 	}
 	STAT_ADD(IE_LEVELDRAIN, mod);
 	STAT_SUB(IE_MAXHITPOINTS, x);
-	HandleBonus(target, IE_SAVEVSDEATH, -mod, fx->TimingMode);
-	HandleBonus(target, IE_SAVEVSWANDS, -mod, fx->TimingMode);
-	HandleBonus(target, IE_SAVEVSPOLY, -mod, fx->TimingMode);
-	HandleBonus(target, IE_SAVEVSBREATH, -mod, fx->TimingMode);
-	HandleBonus(target, IE_SAVEVSSPELL, -mod, fx->TimingMode);
+	// even permanent drains are reapplied each tick, so never touch the base stats
+	HandleBonus(target, IE_SAVEVSDEATH, -mod, FX_DURATION_INSTANT_LIMITED);
+	HandleBonus(target, IE_SAVEVSWANDS, -mod, FX_DURATION_INSTANT_LIMITED);
+	HandleBonus(target, IE_SAVEVSPOLY, -mod, FX_DURATION_INSTANT_LIMITED);
+	HandleBonus(target, IE_SAVEVSBREATH, -mod, FX_DURATION_INSTANT_LIMITED);
+	HandleBonus(target, IE_SAVEVSSPELL, -mod, FX_DURATION_INSTANT_LIMITED);
 
 	// to-hit gets recalculated based on class, but we just estimate it
 	STAT_SUB(IE_TOHIT, mod / 2);

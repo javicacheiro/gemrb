@@ -18,7 +18,6 @@ VLCPlayer::VLCPlayer(void)
 VLCPlayer::~VLCPlayer(void)
 {
 	DestroyPlayer();
-	libvlc_media_player_release(mediaPlayer);
 	libvlc_release(libvlc);
 }
 
@@ -80,10 +79,12 @@ void VLCPlayer::DestroyPlayer()
 	if (mediaPlayer) {
 		libvlc_media_player_stop(mediaPlayer);
 		libvlc_media_player_release(mediaPlayer);
+		mediaPlayer = nullptr;
 	}
 
 	for (auto& plane : planes) {
 		delete[] plane;
+		plane = nullptr;
 	}
 }
 

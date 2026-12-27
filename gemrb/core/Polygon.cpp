@@ -125,8 +125,8 @@ bool Gem_Polygon::PointIn(const Point& p) const
 	}
 
 	for (const auto& seg : rasterData[relative.y]) {
-		if (relative.x >= seg.first.x) {
-			return relative.x <= seg.second.x;
+		if (relative.x >= seg.first.x && relative.x <= seg.second.x) {
+			return true;
 		}
 	}
 

@@ -2715,7 +2715,7 @@ static PyObject* GemRB_AddNewArea(PyObject* /*self*/, PyObject* args)
 			int distance = newlinks->QueryFieldSigned<int>(j, 3);
 			int encprob = newlinks->QueryFieldSigned<int>(j, 4);
 			for (k = 0; k < 5; k++) {
-				enc[k] = newlinks->QueryField(i, 5 + k);
+				enc[k] = newlinks->QueryField(j, 5 + k);
 			}
 			WMPDirection linktodir = EnumIndex<WMPDirection>(newlinks->QueryFieldUnsigned<under_t<WMPDirection>>(j, 10));
 

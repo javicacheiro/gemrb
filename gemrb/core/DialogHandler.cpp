@@ -50,21 +50,21 @@ void DialogHandler::UpdateJournalForTransition(const Holder<DialogTransition> tr
 //Try to start dialogue between two actors (one of them could be inanimate)
 bool DialogHandler::InitDialog(Scriptable* spk, Scriptable* tgt, const ResRef& dialogRef, ieDword si)
 {
-	dlg = nullptr;
-
 	if (dialogRef.IsEmpty() || IsStar(dialogRef)) {
 		return false;
 	}
 
 	PluginHolder<DialogMgr> dm = GetImporter<DialogMgr>(IE_DLG_CLASS_ID);
 	dm->Open(gamedata->GetResourceStream(dialogRef, IE_DLG_CLASS_ID));
-	dlg = dm->GetDialog();
+	Holder<Dialog> newDialog = dm->GetDialog();
 
-	if (!dlg) {
+	// keep the current one, so EndDialog can clean up
+	if (!newDialog) {
 		Log(ERROR, "DialogHandler", "Cannot start dialog ({}): {} with {}", dialogRef, fmt::WideToChar { spk->GetName() }, fmt::WideToChar { tgt->GetName() });
 		return false;
 	}
 
+	dlg = std::move(newDialog);
 	dlg->resRef = dialogRef; //this isn't handled by GetDialog???
 
 	//target is here because it could be changed when a dialog runs onto

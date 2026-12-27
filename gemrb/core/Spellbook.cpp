@@ -96,7 +96,8 @@ void Spellbook::CopyFrom(const Actor* source)
 			}
 			for (k = 0; k < wm->memorizedSpells.size(); k++) {
 				if (CannotCopy(wm->memorizedSpells[k]->SpellResRef)) continue;
-				sm->memorizedSpells.emplace_back(wm->memorizedSpells[k]);
+				// these hold state, so they can't be shared
+				sm->memorizedSpells.emplace_back(MakeHolder<CREMemorizedSpell>(*wm->memorizedSpells[k]));
 			}
 		}
 	}

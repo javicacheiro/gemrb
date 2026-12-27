@@ -4334,7 +4334,7 @@ int GameScript::BeenInParty(Scriptable* Sender, const Trigger* /*parameters*/)
 		return 0;
 	}
 
-	return actor->GetStat(IE_MC_FLAGS) & MC_BEENINPARTY;
+	return (actor->GetStat(IE_MC_FLAGS) & MC_BEENINPARTY) != 0;
 }
 
 /*
@@ -4863,11 +4863,11 @@ int GameScript::ButtonDisabled(Scriptable* Sender, const Trigger* parameters)
 	const Actor* actor = Scriptable::As<Actor>(Sender);
 	if (!actor) return 0;
 	if (parameters->int0Parameter == 10) {
-		return actor->GetStat(IE_DISABLEDBUTTON) & (1 << ACT_BARDSONG);
+		return (actor->GetStat(IE_DISABLEDBUTTON) & (1 << ACT_BARDSONG)) != 0;
 	} else if (parameters->int0Parameter == 14) {
 		return 0;
 	} else {
-		return actor->GetStat(IE_DISABLEDBUTTON) & (1 << parameters->int0Parameter);
+		return (actor->GetStat(IE_DISABLEDBUTTON) & (1 << parameters->int0Parameter)) != 0;
 	}
 }
 

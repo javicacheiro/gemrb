@@ -7547,7 +7547,7 @@ void Actor::PerformAttack(ieDword gameTime)
 	}
 
 	// check for concealment first (iwd2), both our enemies' and from our phasing problems
-	int concealment = (GetStat(IE_ETHEREALNESS) >> 8) + (target->GetStat(IE_ETHEREALNESS) & 0x64);
+	int concealment = (GetStat(IE_ETHEREALNESS) >> 8) + (target->GetStat(IE_ETHEREALNESS) & 0xff);
 	if (concealment && LuckyRoll(1, 100, 0) < concealment) {
 		// can we retry?
 		if (!HasFeat(Feat::BlindFight) || LuckyRoll(1, 100, 0) < concealment) {

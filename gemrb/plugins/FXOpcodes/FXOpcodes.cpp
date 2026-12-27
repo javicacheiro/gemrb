@@ -8104,7 +8104,7 @@ int fx_change_weather(Scriptable* /*Owner*/, Actor* /*target*/, Effect* fx)
 int fx_set_concealment(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 {
 	// print("fx_set_concealment(%2d): P1: %d P2: %d", fx->Opcode, fx->Parameter1, fx->Parameter2);
-	int concealment = fx->Parameter1 & 0x64;
+	int concealment = std::min<ieDword>(fx->Parameter1, 100);
 	if (fx->Parameter2 == 0) {
 		STAT_ADD(IE_ETHEREALNESS, concealment);
 	} else {

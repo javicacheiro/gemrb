@@ -50,6 +50,9 @@ def CheckKarachUpgrade(pc, moraleDiff, levelDiff):
 		prefix = "b"
 	elif oldMorale >= 15 and morale < 15:
 		prefix = "n"
+	elif moraleDiff != 0:
+		# no threshold was crossed
+		return False
 	else: # just for the one unhandled case if the morale didn't change
 		prefix = "b"
 

@@ -6007,6 +6007,7 @@ void GameScript::MoveContainerContents(Scriptable* Sender, Holder<Action> parame
 
 	Container* cont1 = map1->GetTileMap()->GetContainer(con1);
 	Container* cont2 = map2->GetTileMap()->GetContainer(con2);
+	if (!cont1 || !cont2) return;
 	unsigned int i = cont1->inventory.GetSlotCount();
 	while (i--) {
 		CREItem* item = cont1->RemoveItem(i, 0);

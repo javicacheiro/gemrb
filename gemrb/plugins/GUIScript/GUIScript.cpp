@@ -10568,10 +10568,12 @@ static PyObject* SetActionIcon(Button* btn, PyObject* dict, int Index, int Funct
 	btn->SetFlags(IE_GUI_BUTTON_NO_IMAGE | IE_GUI_BUTTON_PICTURE, BitOp::NAND);
 	PyObject* Event = PyUnicode_FromFormat("Action%sPressed", GUIEvent[Index].c_str());
 	PyObject* func = PyDict_GetItem(dict, Event);
+	Py_DECREF(Event);
 	btn->SetAction(PythonControlCallback(func), Control::Click, GEM_MB_ACTION, 0, 1);
 
 	PyObject* Event2 = PyUnicode_FromFormat("Action%sRightPressed", GUIEvent[Index].c_str());
 	PyObject* func2 = PyDict_GetItem(dict, Event2);
+	Py_DECREF(Event2);
 	btn->SetAction(PythonControlCallback(func2), Control::Click, GEM_MB_MENU, 0, 1);
 
 	//cannot make this const, because it will be freed

@@ -379,14 +379,15 @@ void GameScript::ChangeStat(Scriptable* Sender, Holder<Action> parameters)
 		return;
 	}
 
+	int stat = parameters->int0Parameter;
 	ieDword value = parameters->int1Parameter;
 	if (parameters->flags & ACF_PRECOMPILED) {
-		value = OverrideStatsIDS(value);
+		stat = OverrideStatsIDS(stat);
 	}
 	if (parameters->int2Parameter == 1) { // basically statmod.ids entries, but there's only two
-		value += actor->GetBase(parameters->int0Parameter);
+		value += actor->GetBase(stat);
 	}
-	actor->SetBase(parameters->int0Parameter, value);
+	actor->SetBase(stat, value);
 }
 
 // gemrb extension

@@ -46,7 +46,7 @@ private:
 	ieDword lastActorID = 0;
 	ieDword trackerID = 0;
 	ieDword distance = 0; //tracking distance
-	std::vector<Actor*> highlighted;
+	std::vector<ieDword> highlighted; // global ids
 
 	bool isSelectionRect = false;
 	bool isFormationRotation = false;

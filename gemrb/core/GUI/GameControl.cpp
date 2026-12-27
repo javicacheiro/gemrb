@@ -450,15 +450,16 @@ void GameControl::WillDraw(const Region& /*drawFrame*/, const Region& /*clip*/)
 	int flags = GA_NO_DEAD | GA_NO_UNSCHEDULED | GA_SELECT | GA_NO_ENEMY | GA_NO_NEUTRAL;
 	auto ab = area->GetActorsInRect(SelectionRect(), flags);
 
-	for (Actor* act : highlighted) {
-		act->SetOver(false);
+	for (ieDword globalID : highlighted) {
+		Actor* act = area->GetActorByGlobalID(globalID);
+		if (act) act->SetOver(false);
 	}
 
 	highlighted.clear();
 	for (Actor* actor : ab) {
 		if (actor->GetStat(IE_EA) > EA_CONTROLLABLE) continue;
 		actor->SetOver(true);
-		highlighted.push_back(actor);
+		highlighted.push_back(actor->GetGlobalID());
 	}
 }
 
@@ -2719,7 +2720,9 @@ void GameControl::MakeSelection(bool extend)
 		game->SelectActor(nullptr, false, SELECT_NORMAL);
 	}
 
-	for (Actor* act : highlighted) {
+	for (ieDword globalID : highlighted) {
+		Actor* act = game->GetActorByGlobalID(globalID);
+		if (!act) continue;
 		act->SetOver(false);
 		game->SelectActor(act, true, SELECT_NORMAL);
 	}

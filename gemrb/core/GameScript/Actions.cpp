@@ -5736,11 +5736,11 @@ void GameScript::SetGlobalTint(Scriptable* /*Sender*/, Holder<Action> parameters
 
 void GameScript::SetArmourLevel(Scriptable* Sender, Holder<Action> parameters)
 {
-	const Scriptable* tar = GetScriptableFromObject(Sender, parameters);
-	if (!tar || tar->Type != ST_ACTOR) {
+	Scriptable* tar = GetScriptableFromObject(Sender, parameters);
+	Actor* actor = Scriptable::As<Actor>(tar);
+	if (!actor) {
 		return;
 	}
-	Actor* actor = static_cast<Actor*>(Sender);
 	actor->SetBase(IE_ARMOR_TYPE, parameters->int0Parameter);
 }
 

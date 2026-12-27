@@ -184,7 +184,7 @@ void LoadPlugins(const path_t& pluginpath, const plugin_flags_t& pluginFlags)
 	} while (++dirIt);
 
 	for (const auto& plugin : delayedPlugins) {
-		LoadPlugin(plugin.c_str());
+		LoadPlugin(PathJoin(pluginpath, plugin).c_str());
 	}
 }
 

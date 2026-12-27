@@ -759,7 +759,7 @@ Holder<Sprite2D> SDL20VideoDriver::GetScreenshot(Region r, const VideoBufferPtr&
 
 int SDL20VideoDriver::GetTouchFingers(TouchEvent::Finger (&fingers)[FINGER_MAX], SDL_TouchID device) const
 {
-	int numf = SDL_GetNumTouchFingers(device);
+	int numf = std::min(SDL_GetNumTouchFingers(device), FINGER_MAX);
 	int winW = 0;
 	int winH = 0;
 	SDL_GetWindowSize(window, &winW, &winH);

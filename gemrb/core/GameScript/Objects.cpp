@@ -781,7 +781,7 @@ Targets* GameScript::LeastDamagedOf(const Scriptable* Sender, Targets* parameter
 		Actor* actor = game->GetPC(i, false);
 		if (actor->GetCurrentArea() == area) {
 			int hp = actor->GetStat(IE_MAXHITPOINTS) - actor->GetBase(IE_HITPOINTS);
-			if (!scr || besthp < hp) {
+			if (!scr || hp < besthp) {
 				besthp = hp;
 				scr = actor;
 			}

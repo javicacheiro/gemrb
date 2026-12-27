@@ -121,6 +121,10 @@ std::unique_ptr<Projectile> ProjectileServer::ReturnCopy(size_t idx)
 {
 	auto pro = std::make_unique<Projectile>(*projectiles[idx].projectile);
 	pro->SetIdentifiers(projectiles[idx].resname, idx);
+	if (pro->Extension) {
+		// it holds state, so each projectile needs its own
+		pro->Extension = MakeHolder<ProjectileExtension>(*pro->Extension);
+	}
 	return pro;
 }
 
@@ -189,8 +193,8 @@ std::unique_ptr<Projectile> ProjectileServer::GetProjectile(size_t idx)
 		}
 	}
 
-	projectiles[idx].projectile = std::make_unique<Projectile>(*pro);
-	return pro;
+	projectiles[idx].projectile = std::move(pro);
+	return ReturnCopy(idx);
 }
 
 size_t ProjectileServer::PrepareSymbols(const PluginHolder<SymbolMgr>& projlist) const

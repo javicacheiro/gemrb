@@ -108,7 +108,16 @@ bool PNGImporter::Import(DataStream* stream)
 	if (bit_depth == 16)
 		png_set_strip_16(inf->png_ptr);
 
-	if (color_type == PNG_COLOR_TYPE_RGB)
+	if (color_type == PNG_COLOR_TYPE_PALETTE && bit_depth < 8)
+		png_set_packing(inf->png_ptr);
+
+	if (color_type == PNG_COLOR_TYPE_GRAY && bit_depth < 8)
+		png_set_expand_gray_1_2_4_to_8(inf->png_ptr);
+
+	if (color_type == PNG_COLOR_TYPE_GRAY || color_type == PNG_COLOR_TYPE_GRAY_ALPHA)
+		png_set_gray_to_rgb(inf->png_ptr);
+
+	if (color_type == PNG_COLOR_TYPE_RGB || color_type == PNG_COLOR_TYPE_GRAY)
 		png_set_filler(inf->png_ptr, 0xFF, PNG_FILLER_AFTER);
 
 	png_read_update_info(inf->png_ptr, inf->info_ptr);

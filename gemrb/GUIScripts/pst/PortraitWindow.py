@@ -11,6 +11,9 @@ from GUICommon import BindControlCallbackParams
 from GUIDefines import *
 from ie_stats import *
 
+FRAME_PC_SELECTED = 0
+FRAME_PC_TARGET   = 1
+
 def GetPortraitButtons(Window, *args):
 	portraitList = []
 	for i in range(6):

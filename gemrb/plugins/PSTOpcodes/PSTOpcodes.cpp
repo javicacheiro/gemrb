@@ -1087,8 +1087,9 @@ int fx_prayer(Scriptable* Owner, Actor* target, Effect* fx)
 	while (i--) {
 		Actor* tar = map->GetActor(i, true);
 		ea = tar->GetStat(IE_EA);
+		int curType = type;
 		if (ea > EA_EVILCUTOFF)
-			type ^= 1;
+			curType ^= 1;
 		else if (ea > EA_GOODCUTOFF)
 			continue;
 		//this isn't a real perma effect, just applying the effect now
@@ -1096,7 +1097,7 @@ int fx_prayer(Scriptable* Owner, Actor* target, Effect* fx)
 		//lets assume it is never resisted
 		//the effect will be destructed by ApplyEffect (not anymore)
 		//the effect is copied to a new memory area
-		auto newfx = EffectQueue::CreateEffect(type ? fx_curse_ref : fx_bless_ref, fx->Parameter1, fx->Parameter2, FX_DURATION_INSTANT_LIMITED);
+		auto newfx = EffectQueue::CreateEffect(curType ? fx_curse_ref : fx_bless_ref, fx->Parameter1, fx->Parameter2, FX_DURATION_INSTANT_LIMITED);
 		newfx->Source = fx->Source;
 		newfx->Duration = 60;
 		core->ApplyEffect(std::move(newfx), tar, Owner);

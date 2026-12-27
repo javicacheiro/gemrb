@@ -8665,7 +8665,7 @@ void Actor::UpdateDrawingRegion()
 	// BBox is the the box containing the actor and all its equipment, but nothing else
 	SetBBox(box);
 
-	int mirrorimages = Modified[IE_MIRRORIMAGES];
+	int mirrorimages = std::min<int>(Modified[IE_MIRRORIMAGES], 8); // size of MirrorImageLocation
 	for (int i = 0; i < mirrorimages; ++i) {
 		int dir = MirrorImageLocation[i];
 

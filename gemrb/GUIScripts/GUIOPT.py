@@ -414,13 +414,14 @@ def OpenAutopauseOptionsWindow ():
 ###################################################
 
 def MoviePlayPress():
-	movie = MoviesTable.GetRowName (GemRB.GetVar ("MovieIndex"))
-	GemRB.PlayMovie (movie, 1)
+	index = GemRB.GetVar ("MovieIndex")
+	if index < len(MovieNames):
+		GemRB.PlayMovie (MovieNames[index], 1)
 
 # for iwd2 only, the rest use GUIMOVIE
 # TODO: investigate a merger, so it can get removed from GUIOPT
 def OpenMovieWindow ():
-	global TextAreaControl, MoviesTable
+	global TextAreaControl, MovieNames
 
 	Window = GemRB.LoadWindow(2, "GUIMOVIE")
 	Window.AddAlias("SUB_WIN", 0)
@@ -430,7 +431,9 @@ def OpenMovieWindow ():
 	CreditsButton = Window.GetControl(3)
 	DoneButton = Window.GetControl(4)
 	MoviesTable = GemRB.LoadTable("MOVIDESC")
-	opts = [MoviesTable.GetValue (i, 0) for i in range(MoviesTable.GetRowCount ()) if GemRB.GetVar(MoviesTable.GetRowName (i)) == 1]
+	unlocked = [i for i in range(MoviesTable.GetRowCount ()) if GemRB.GetVar(MoviesTable.GetRowName (i)) == 1]
+	MovieNames = [MoviesTable.GetRowName (i) for i in unlocked]
+	opts = [MoviesTable.GetValue (i, 0) for i in unlocked]
 	TextAreaControl.SetOptions (opts, "MovieIndex", 0)
 	PlayButton.SetText(17318)
 	CreditsButton.SetText(15591)

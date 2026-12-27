@@ -222,7 +222,9 @@ String TLKImporter::BuiltinToken(const ieVariable& Token)
 		return CharName(10);
 	}
 	if (Token.BeginsWith("PLAYER")) {
-		return CharName(Token[6] - '1');
+		// slot 0 is the protagonist, while the rest are 1-based
+		int slot = Token[6] - '0';
+		return CharName(slot == 1 ? 0 : slot);
 	}
 
 	if (Token == "GABBER") {

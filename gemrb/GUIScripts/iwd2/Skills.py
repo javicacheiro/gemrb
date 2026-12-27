@@ -119,7 +119,7 @@ def OpenSkillsWindow(chargen, level=0):
 
 	PointsLeft = SkillPtsTable.GetValue (0, ClassColumn)
 	IntBonus = GemRB.GetPlayerStat (pc, IE_INT) // 2 - 5
-	PointsLeft += IntBonus * LevelDiff
+	PointsLeft += IntBonus
 
 	# at least 1 skillpoint / level advanced
 	if PointsLeft < 1:

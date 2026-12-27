@@ -301,7 +301,7 @@ bool AREImporter::Import(DataStream* str)
 		if (tmp && avgPartyLevel >= tmp) {
 			AreaDifficulty = 2;
 		}
-		tmp = OrigAreaDifficulty & 0xff00;
+		tmp = (OrigAreaDifficulty >> 8) & 0xff;
 		if (tmp && avgPartyLevel >= tmp) {
 			AreaDifficulty = 4;
 		}

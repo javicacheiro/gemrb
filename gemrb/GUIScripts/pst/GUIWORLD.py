@@ -94,6 +94,7 @@ def SelectFormation ():
 	Window = FormationWindow
 	
 	formation = GemRB.GetVar ("SelectedFormation")
+	GemRB.GameSetFormation (formation, 0)
 	if last_formation != None and last_formation != formation:
 		Button = Window.GetControl (last_formation)
 		Button.SetState (IE_GUI_BUTTON_UNPRESSED)

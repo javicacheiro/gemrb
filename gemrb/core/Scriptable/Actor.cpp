@@ -11207,6 +11207,7 @@ bool Actor::TryToHide()
 	bool shadow = GetThiefLevel() && (BaseStats[IE_KIT] & 0xFFFFBFFF) == 0x21;
 	if (seen && !shadow) {
 		HideFailed(this, 1);
+		return false;
 	}
 
 	const Game* game = core->GetGame();

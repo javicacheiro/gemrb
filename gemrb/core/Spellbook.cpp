@@ -538,7 +538,7 @@ bool Spellbook::AddKnownSpell(Holder<CREKnownSpell> spl, int flg)
 	} else {
 		spells[type][level]->knownSpells.push_back(spl);
 	}
-	if (1 << type == innate || type == IE_IWD2_SPELL_SONG || type == IE_SPELL_TYPE_SONG) {
+	if (1 << type == innate || type == (IWD2Style ? int(IE_IWD2_SPELL_SONG) : int(IE_SPELL_TYPE_SONG))) {
 		spells[type][level]->SlotCount++;
 		spells[type][level]->SlotCountWithBonus++;
 	}

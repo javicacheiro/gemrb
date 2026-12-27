@@ -7342,7 +7342,7 @@ int fx_modify_global_variable(Scriptable* /*Owner*/, Actor* /*target*/, Effect* 
 		fx->VariableName = "RETURN_TO_LONELYWOOD";
 	}
 
-	ieVariable key { fx->Resource };
+	ieVariable key { fx->VariableName };
 	// print("fx_modify_global_variable(%2d): Variable: %s Value: %d Type: %d", fx->Opcode, fx->Resource, fx->Parameter1, fx->Parameter2);
 	if (fx->Parameter2) {
 		//use resource memory area as variable name
@@ -7977,7 +7977,7 @@ int fx_modify_local_variable(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 		fx->IsVariable = 1;
 	}
 
-	ieVariable key { fx->Resource };
+	ieVariable key { fx->VariableName };
 	// print("fx_modify_local_variable(%2d): %s, Mod: %d", fx->Opcode, fx->Resource, fx->Parameter2);
 	if (fx->Parameter2) {
 		//use resource memory area as variable name

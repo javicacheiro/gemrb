@@ -4725,7 +4725,7 @@ void GameScript::PickPockets(Scriptable* Sender, Holder<Action> parameters)
 		int wismod = scr->GetAbilityBonus(IE_WIS);
 		// ~Pick pocket check. (10 + skill w/Dex bonus) %d vs. ((d20 + target's level) + Wisdom modifier) %d + %d.~
 		displaymsg->DisplayRollStringName(ieStrRef::ROLL12, GUIColors::LIGHTGREY, snd, 10 + skill, roll + level, wismod);
-		check = (10 + skill) > (roll + level + wismod);
+		check = (10 + skill) <= (roll + level + wismod);
 		if (skill == 0) { // a trained skill, make sure we fail
 			check = 1;
 		}

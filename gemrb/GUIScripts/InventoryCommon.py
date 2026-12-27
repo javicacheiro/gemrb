@@ -690,6 +690,9 @@ def OpenItemAmountWindow (btn, location = "inventory"):
 	else:
 		slot_item = GemRB.GetContainerItem (pc, UsedSlot)
 
+	if not slot_item:
+		return
+
 	item = GemRB.GetItem (slot_item['ItemResRef'])
 	if item['MaxStackAmount'] <= 1: # is it stackable at all?
 		return

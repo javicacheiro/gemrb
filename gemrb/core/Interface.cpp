@@ -2184,8 +2184,9 @@ int Interface::PlayMovie(const ResRef& movieRef)
 			// FIXME: we cant go backwards now... we dont need to, but this is ugly
 			if (frameNum >= NextSubtitleFrame()) {
 				FrameMap::const_iterator it;
+				if (subs.empty()) return cachedSub;
 				it = subs.upper_bound(frameNum);
-				nextSubFrame = it->first;
+				nextSubFrame = it == subs.end() ? size_t(-1) : it->first;
 				if (it != subs.begin()) {
 					--it;
 				}

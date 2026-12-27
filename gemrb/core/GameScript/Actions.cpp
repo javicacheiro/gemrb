@@ -131,7 +131,7 @@ void GameScript::StartTimer(Scriptable* Sender, Holder<Action> parameters)
 
 void GameScript::StartRandomTimer(Scriptable* Sender, Holder<Action> parameters)
 {
-	ieDword value = core->Roll(1, parameters->int2Parameter - parameters->int1Parameter, parameters->int2Parameter - 1);
+	ieDword value = core->Roll(1, parameters->int2Parameter - parameters->int1Parameter + 1, parameters->int1Parameter - 1);
 	Sender->StartTimer(parameters->int0Parameter, value);
 }
 

@@ -398,28 +398,11 @@ path_t& FixPath(path_t& path)
 		return path;
 	}
 
-	size_t count = 0;
-	size_t last = path.find_first_of(PathDelimiter, 0);
-	size_t cur = 0;
-	while ((cur = path.find_first_of(PathDelimiter, last + 1)) != path_t::npos) {
-		if (cur - last == 1) {
-			// two or more neighboring delimiters
-			size_t next = path.find_first_not_of(PathDelimiter, last);
-			if (next == path_t::npos) {
-				// truncate the rest
-				path.resize(last);
-				break;
-			}
-			std::copy(path.begin() + next, path.end(), &path[cur]);
-			count += next - last - 1;
-		} else {
-			last = cur;
-		}
-	}
-
-	if (count) {
-		path.erase(path.length() - count);
-	}
+	// merge neighboring delimiters
+	auto newEnd = std::unique(path.begin(), path.end(), [](char a, char b) {
+		return a == PathDelimiter && b == PathDelimiter;
+	});
+	path.erase(newEnd, path.end());
 
 	if (path.back() == PathDelimiter) {
 		path.pop_back();

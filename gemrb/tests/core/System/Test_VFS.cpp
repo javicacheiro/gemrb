@@ -61,6 +61,18 @@ TEST(VFSTest, Misc)
 #endif
 }
 
+#ifndef WIN32
+TEST(VFSTest, FixPathDelimiters)
+{
+	auto Fixed = [](path_t path) { return FixPath(path); };
+	EXPECT_EQ(Fixed("/x1/x2"), "/x1/x2");
+	EXPECT_EQ(Fixed("/x1/x2/"), "/x1/x2");
+	EXPECT_EQ(Fixed("/x1//x2"), "/x1/x2");
+	EXPECT_EQ(Fixed("/x1//x2/x3/"), "/x1/x2/x3");
+	EXPECT_EQ(Fixed("//x1///x2//x3//"), "/x1/x2/x3");
+}
+#endif
+
 TEST(VFSTest, DirExists)
 {
 	auto baseDir = PathJoin("tests", "resources", "VFS", "encoding");

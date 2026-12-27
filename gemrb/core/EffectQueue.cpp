@@ -925,7 +925,7 @@ static int check_type(Actor* actor, const Effect& fx)
 	}
 
 	if (!fx.SourceRef.IsEmpty() && (bounce & BNC_RESOURCE_DEC)) {
-		efx = const_cast<Effect*>(actor->fxqueue.HasEffectWithResource(fx_spell_bounce_dec_ref, fx.Resource));
+		efx = const_cast<Effect*>(actor->fxqueue.HasEffectWithResource(fx_spell_bounce_dec_ref, fx.SourceRef));
 		if (efx && DecreaseEffect(efx)) {
 			Log(DEBUG, "EffectQueue", "Bounced by resource (decrementing)");
 			return -1;

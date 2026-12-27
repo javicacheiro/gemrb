@@ -205,6 +205,7 @@ static int GetDialogOptions(const Holder<DialogState> ds, std::vector<SelectOpti
 	int idx = 0;
 	// first looking for a 'continue' opportunity, the order is descending (a la IE)
 	for (int x = ds->transitionsCount - 1; x >= 0; x--) {
+		if (!ds->transitions[x]) continue; // bad data
 		if (ds->transitions[x]->Flags & IE_DLG_TR_TRIGGER) {
 			if (ds->transitions[x]->condition && !ds->transitions[x]->condition->Evaluate(target)) {
 				continue;

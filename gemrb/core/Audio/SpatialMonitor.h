@@ -11,6 +11,7 @@
 #include "Playback.h"
 
 #include <list>
+#include <mutex>
 
 namespace GemRB {
 
@@ -33,6 +34,7 @@ private:
 
 	bool active = false;
 	std::list<SpatialHandle> monitoredHandles;
+	std::mutex handlesMutex; // ambients are added from their own thread
 
 	void EvaluateOcclusion(const SpatialHandle&);
 	void Housekeeping();

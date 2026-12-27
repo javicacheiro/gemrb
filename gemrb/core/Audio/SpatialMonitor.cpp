@@ -32,6 +32,7 @@ void SpatialMonitor::AddHandleToMonitor(const Holder<SoundSourceHandle>& source,
 		return;
 	}
 
+	std::lock_guard<std::mutex> lock(handlesMutex);
 	monitoredHandles.emplace_back(); // C++17
 	auto& handle = monitoredHandles.back();
 	handle.map = mapName;
@@ -46,6 +47,7 @@ void SpatialMonitor::UpdateSoundEffects()
 		return;
 	}
 
+	std::lock_guard<std::mutex> lock(handlesMutex);
 	Housekeeping();
 
 	for (auto& handle : monitoredHandles) {
@@ -55,6 +57,7 @@ void SpatialMonitor::UpdateSoundEffects()
 
 void SpatialMonitor::UpdateSoundForHandle(const Holder<PlaybackHandle>& playbackHandle)
 {
+	std::lock_guard<std::mutex> lock(handlesMutex);
 	for (auto& handle : monitoredHandles) {
 		auto sharedHandle = handle.source.lock();
 		if (sharedHandle && *sharedHandle == *playbackHandle->GetSourceHandle()) {
@@ -87,7 +90,9 @@ void SpatialMonitor::EvaluateOcclusion(const SpatialHandle& handle)
 		return;
 	}
 
-	auto map = game->GetMap(mapName, false);
+	int mapIdx = game->FindMap(mapName);
+	if (mapIdx < 0) return;
+	const Map* map = game->GetMap(static_cast<unsigned int>(mapIdx));
 	source->SetOccluded(!map->IsVisible(position));
 }
 

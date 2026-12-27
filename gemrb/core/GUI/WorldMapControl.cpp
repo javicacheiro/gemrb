@@ -163,7 +163,10 @@ void WorldMapControl::DrawSelf(const Region& rgn, const Region& /*clip*/)
 
 void WorldMapControl::ScrollDelta(const Point& delta)
 {
-	ScrollTo(Pos + delta);
+	Point newPos = Pos + delta;
+	// ScrollTo would recenter the map, but it also clamps the position
+	if (newPos.IsZero()) newPos.x = -1;
+	ScrollTo(newPos);
 }
 
 void WorldMapControl::ScrollTo(const Point& pos)

@@ -150,11 +150,11 @@ def RefreshInventoryWindow (Window):
 	row = "0x%04X" %anim_id
 	size = CommonTables.Pdolls.GetValue (row, "SIZE")
 
+	stats = PaperDoll.ColorStatsFromPC (pc)
 	if size == "*":
-		Button.SetPLT (PaperDoll.GetActorPaperDoll (pc),
-			-1, 0, 0, 0, 0, 0, 0, 0, 0)
+		stats[IE_METAL_COLOR] = -1 # disable coloring
+		Button.SetPLT (PaperDoll.GetActorPaperDoll (pc), stats, 0)
 	else:
-		stats = PaperDoll.ColorStatsFromPC (pc)
 		Button.SetPLT (PaperDoll.GetActorPaperDoll (pc), stats, 0)
 		PaperDoll.SetupEquipment (pc, Button, size, stats)
 

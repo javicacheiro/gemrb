@@ -1951,14 +1951,15 @@ void AREImporter::PutDoors(DataStream* stream, const Map* map, ieDword VertIndex
 		stream->WritePoint(d->toOpen[0]);
 		stream->WritePoint(d->toOpen[1]);
 		stream->WriteStrRef(d->LockedStrRef);
-		if (core->HasFeature(GFFlags::AUTOMAP_INI)) {
+		bool shortInfo = core->HasFeature(GFFlags::AUTOMAP_INI) || map->version == AREVersion::V9_1; // same as when reading
+		if (shortInfo) {
 			stream->WriteString(d->LinkedInfo, 24);
 		} else {
 			stream->WriteVariable(d->LinkedInfo);
 		}
 		stream->WriteStrRef(d->NameStrRef);
 		stream->WriteResRef(d->GetDialog());
-		if (core->HasFeature(GFFlags::AUTOMAP_INI)) {
+		if (shortInfo) {
 			stream->WriteFilling(8);
 		}
 	}

@@ -4849,7 +4849,7 @@ void GameScript::TakeItemListPartyNum(Scriptable* Sender, Holder<Action> paramet
 	const Game* game = core->GetGame();
 	TableMgr::index_t rows = tab->GetRowCount();
 	int count = parameters->int0Parameter;
-	for (TableMgr::index_t i = 0; i < rows; ++i) {
+	for (TableMgr::index_t i = 0; i < rows && count > 0; ++i) {
 		int j = game->GetPartySize(false);
 		while (j--) {
 			Actor* tar = game->GetPC(j, false);

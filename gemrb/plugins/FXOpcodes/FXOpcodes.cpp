@@ -2670,7 +2670,7 @@ int fx_dispel_effects(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 			case 2: // use caster level, ignore undispellable
 				if (target->inventory.GetItemFlag(slot) & IE_INV_ITEM_NO_DISPEL) break;
 				itemLevel = std::max(1U, target->GetAnyActiveCasterLevel());
-				if (EffectQueue::RollDispelChance(fx->CasterLevel, itemLevel)) target->inventory.RemoveItem(slot);
+				if (EffectQueue::RollDispelChance(itemLevel, fx->CasterLevel)) target->inventory.RemoveItem(slot);
 				break;
 		}
 	}

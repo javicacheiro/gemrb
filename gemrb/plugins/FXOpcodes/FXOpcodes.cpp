@@ -4208,7 +4208,7 @@ int fx_set_confused_state(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 		return FX_NOT_APPLIED;
 	}
 
-	if (fx->TimingMode == FX_DURATION_DELAY_PERMANENT) {
+	if (fx->TimingMode == FX_DURATION_INSTANT_PERMANENT) {
 		BASE_STATE_SET(STATE_CONFUSED);
 	} else {
 		STATE_SET(STATE_CONFUSED);

@@ -372,6 +372,9 @@ String TLKImporter::GetString(ieStrRef strref, STRING_FLAGS flags)
 	} else {
 		ieDword Volume, Pitch, StrOffset;
 		ieDword l;
+		if (ieDword(strref) >= StrRefCount) {
+			return u"";
+		}
 		if (str->Seek(18 + (ieDword(strref) * 0x1A), GEM_STREAM_START) == GEM_ERROR) {
 			return u"";
 		}

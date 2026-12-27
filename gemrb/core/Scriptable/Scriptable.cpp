@@ -1534,7 +1534,7 @@ bool Scriptable::HandleHardcodedSurge(const ResRef& surgeSpell, const Spell* spl
 					target = core->GetGame()->GetActorByGlobalID(objects.LastSpellTarget);
 				}
 			}
-			if (objects.LastTargetPos.IsInvalid()) {
+			if (!objects.LastTargetPos.IsInvalid()) {
 				targetpos = objects.LastTargetPos;
 			} else if (target) {
 				targetpos = target->Pos;

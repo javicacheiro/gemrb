@@ -193,18 +193,18 @@ def PlaySoundPressed():
 		VoiceSet = CharSound
 	tmp = SoundIndex
 	while (not GemRB.HasResource (VoiceSet + SoundSeq[SoundIndex], RES_WAV)):
-		NextSound()
+		NextSound(SoundSeq)
 		if SoundIndex == tmp:
 			break
 	else:
-		NextSound()
+		NextSound(SoundSeq)
 	GemRB.PlaySound (VoiceSet + SoundSeq[SoundIndex], "CHARACT" + str(pc - 1), 0, 0, SND_SPEECH)
 	return
 
-def NextSound():
-	global SoundIndex, SoundSequence
+def NextSound(SoundSeq):
+	global SoundIndex
 	SoundIndex += 1
-	if SoundIndex >= len(SoundSequence):
+	if SoundIndex >= len(SoundSeq):
 		SoundIndex = 0
 	return
 

@@ -1770,7 +1770,7 @@ bool Inventory::CanEquipRanged(int& maxDamage, ieDword& bestSlot) const
 	int maxSlot = static_cast<int>(Slots.size());
 	for (int i = 0; i < maxSlot; i++) {
 		// look only at ranged weapons and ranged melee weapons like throwing daggers
-		if (!(i >= SLOT_RANGED && i < LAST_RANGED) && !(i >= SLOT_MELEE && i < LAST_MELEE)) {
+		if (!(i >= SLOT_RANGED && i <= LAST_RANGED) && !(i >= SLOT_MELEE && i <= LAST_MELEE)) {
 			continue;
 		}
 

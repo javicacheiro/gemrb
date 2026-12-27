@@ -1143,7 +1143,7 @@ def OpenBag (Window):
 	if Inventory:
 		return
 	pc = GemRB.GameGetSelectedPCSingle ()
-	RightIndex = GemRB.GetVar ("RightIndex")
+	RightIndex = GemRB.GetVar ("RightIndex") + GemRB.GetVar ("RightTopIndex")
 	Slot = GemRB.GetSlotItem (pc, inventory_slots[RightIndex])
 	Item = GemRB.GetItem (Slot['ItemResRef'])
 	if Item['Function'] & ITM_F_CONTAINER:
@@ -1487,7 +1487,7 @@ def IdentifyPressed (Window):
 	return
 
 def InfoIdentifyWindow ():
-	Index = GemRB.GetVar ("Index")
+	Index = GemRB.GetVar ("Index") + GemRB.GetVar ("TopIndex")
 	pc = GemRB.GameGetSelectedPCSingle ()
 	Count = len(inventory_slots)
 	if Index >= Count:
@@ -1583,7 +1583,7 @@ def InfoWindow (Slot, Item):
 	return
 
 def StealPressed (btn):
-	LeftIndex = GemRB.GetVar("LeftIndex")
+	LeftIndex = GemRB.GetVar("LeftIndex") + GemRB.GetVar("LeftTopIndex")
 	pc = GemRB.GameGetSelectedPCSingle ()
 	#percentage skill check, if fails, trigger StealFailed
 	#if difficulty = 0 and skill=100, automatic success

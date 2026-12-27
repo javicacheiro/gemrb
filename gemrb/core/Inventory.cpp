@@ -2230,7 +2230,14 @@ void Inventory::EnforceUsability()
 			String msg = core->GetString(HCStrings::UnusableDroppedBag);
 			Owner->overHead.SetText(std::move(msg), true, true, ColorWhite);
 		} else {
-			DropItemAtLocation(i, 0, Owner->GetCurrentArea(), Owner->Pos);
+			// it's not in the slot anymore, so we can't use DropItemAtLocation
+			Map* area = Owner->GetCurrentArea();
+			if (!area) {
+				Log(ERROR, "Inventory", "EnforceUsability: no area and the inventory is full, losing {}!", itm->ItemResRef);
+				delete itm;
+				continue;
+			}
+			area->AddItemToLocation(Owner->Pos, itm);
 			String msg = core->GetString(HCStrings::UnusableDroppedGround);
 			Owner->overHead.SetText(std::move(msg), true, true, ColorWhite);
 		}

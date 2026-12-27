@@ -2991,7 +2991,7 @@ void Actor::RefreshHP()
 		bonus = GetHpAdjustment(bonlevel);
 	}
 
-	if (bonus < 0 && (Modified[IE_MAXHITPOINTS] + bonus) <= 0) {
+	if (bonus < 0 && signed(Modified[IE_MAXHITPOINTS]) + bonus <= 0) {
 		bonus = 1 - Modified[IE_MAXHITPOINTS];
 	}
 
@@ -6202,7 +6202,7 @@ int Actor::GetHpAdjustment(int multiplier, bool modified) const
 	}
 
 	// ensure the change does not kill the actor
-	if (BaseStats[IE_HITPOINTS] + val * multiplier <= 0) {
+	if (signed(BaseStats[IE_HITPOINTS]) + val * multiplier <= 0) {
 		// leave them with 1hp/level worth of hp
 		// note: we return the adjustment and the actual setting of hp happens later
 		return multiplier - BaseStats[IE_HITPOINTS];

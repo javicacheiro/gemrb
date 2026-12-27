@@ -3478,6 +3478,7 @@ Actor* Map::GetRandomEnemySeen(const Actor* origin) const
 
 	constexpr int flags = GA_NO_HIDDEN | GA_NO_DEAD | GA_NO_UNSCHEDULED | GA_NO_SELF;
 	const std::vector<Actor*> neighbours = GetAllActorsInRadius(origin->Pos, flags, origin->GetVisualRange(), origin);
+	if (neighbours.empty()) return nullptr;
 	Actor* victim = neighbours[RAND<size_t>(0, neighbours.size() - 1)];
 
 	if (type == GroupType::PC) {

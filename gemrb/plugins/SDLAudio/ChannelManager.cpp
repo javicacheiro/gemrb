@@ -38,21 +38,22 @@ bool ChannelManager::Init(int numChannels, int numReserved)
 
 int ChannelManager::Request(const SDLSoundSourceHandle& source, int channel, Mix_Chunk* chunk, bool loop)
 {
-	std::unique_lock<std::recursive_mutex> lock { stateMutex };
-
 	int loops = loop ? -1 : 0;
+	// don't hold our lock here, since finishedCallback runs with the mixer one held
 	auto nextChannel = Mix_PlayChannel(channel, chunk, loops);
 	if (nextChannel == -1) {
 		return -1;
 	}
 
-	channelMap.emplace(nextChannel, source.GetID());
+	std::unique_lock<std::recursive_mutex> lock { stateMutex };
+	channelMap[nextChannel] = source.GetID();
 
 	return nextChannel;
 }
 
 bool ChannelManager::IsMyChannel(const SDLSoundSourceHandle& source, int channel)
 {
+	std::unique_lock<std::recursive_mutex> lock { stateMutex };
 	auto it = channelMap.find(channel);
 
 	return it != channelMap.cend() && it->second == source.GetID();

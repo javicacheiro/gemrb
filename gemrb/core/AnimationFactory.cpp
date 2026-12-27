@@ -33,7 +33,7 @@ Holder<Animation> AnimationFactory::GetCycle(index_t cycle) const noexcept
 	std::vector<Animation::frame_t> animframes;
 	animframes.reserve(cycles[cycle].FramesCount);
 	for (index_t i = ff; i < lf; i++) {
-		animframes.push_back(frames[FLTable[i]]);
+		animframes.push_back(i < FLTable.size() ? GetFrameWithoutCycle(FLTable[i]) : nullptr);
 	}
 	assert(cycles[cycle].FramesCount == animframes.size());
 

@@ -170,7 +170,7 @@ def RandomPortrait():
 		LastPortraitOffset = -1
 	FemaleCount = PortraitsTable.GetRowCount() - PortraitsStart + FemaleCountAdd
 	if Gender == 2:
-		LastPortrait = GemRB.Roll(1, FemaleCount, PortraitsStart - 1)
+		LastPortrait = GemRB.Roll(1, PortraitsTable.GetRowCount() - PortraitsStart, PortraitsStart - 1)
 	else:
 		LastPortrait = GemRB.Roll(1, PortraitsTable.GetRowCount() - FemaleCount, LastPortraitOffset)
 

@@ -2583,7 +2583,7 @@ bool Game::CheckPartyBanter() const
 	if (size < 2) return false;
 
 	// did scripts disable us
-	if (BanterBlockFlag || BanterBlockTime > GameTime) {
+	if (BanterBlockFlag || BanterBlockTime) {
 		return false;
 	}
 	if (core->InCutSceneMode()) return false;

@@ -3875,7 +3875,7 @@ int GameScript::CheckPartyAverageLevel(Scriptable* /*Sender*/, const Trigger* pa
 		default:
 			return 0;
 	}
-	return 1;
+	return 0;
 }
 
 int GameScript::CheckDoorFlags(Scriptable* Sender, const Trigger* parameters)

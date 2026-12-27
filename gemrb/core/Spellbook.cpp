@@ -518,7 +518,7 @@ bool Spellbook::AddKnownSpell(Holder<CREKnownSpell> spl, int flg)
 
 	auto GetSpellName = [](const ResRef& spellRef) {
 		const Spell* spell = gamedata->GetSpell(spellRef, true);
-		return core->GetString(spell->SpellName);
+		return spell ? core->GetString(spell->SpellName) : String();
 	};
 
 	// bg2 was the only one that complicated by storing them in descending spell name order

@@ -210,6 +210,10 @@ void BAMImporter::Blit(const FrameEntry& frame, const BAMV2DataBlock& dataBlock,
 		lastPVRZPage = dataBlock.pvrzPage;
 	}
 
+	if (!lastPVRZ) {
+		return;
+	}
+
 	auto sprite = lastPVRZ->GetSprite2D(Region { dataBlock.source.x, dataBlock.source.y, dataBlock.size.w, dataBlock.size.h });
 	if (!sprite) {
 		return;

@@ -3396,7 +3396,7 @@ bool Map::DisplayTrackString(const Actor* target) const
 		success = skill > (tracking.difficulty / 5 + 10);
 	} else {
 		skill += (target->GetStat(IE_LEVEL) / 3) * 5 + target->GetStat(IE_WIS) * 5;
-		success = core->Roll(1, 100, tracking.difficulty) > skill;
+		success = core->Roll(1, 100, tracking.difficulty) <= skill;
 	}
 	if (!success) {
 		displaymsg->DisplayConstantStringName(HCStrings::TrackingFailed, GUIColors::LIGHTGREY, target);

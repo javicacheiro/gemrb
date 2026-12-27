@@ -59,7 +59,12 @@ size_t RawPCMReader::read_samples(short* buffer, size_t count)
 	}
 	size_t res = 0;
 	if (count) {
-		res = str->Read(buffer, count * (is16bit ? 2 : 1));
+		strret_t bytes = str->Read(buffer, count * (is16bit ? 2 : 1));
+		if (bytes <= 0) {
+			samplesLeft = 0;
+			return 0;
+		}
+		res = static_cast<size_t>(bytes);
 	}
 	if (!is16bit) {
 		char* alt_buff = (char*) buffer;
@@ -76,37 +81,18 @@ size_t RawPCMReader::read_samples(short* buffer, size_t count)
 	return res;
 }
 
-static constexpr size_t CHANNEL_SPLIT_BUFFER_SIZE = 4096;
-
+// always outputs 16 bit samples, just like read_samples
 size_t RawPCMReader::ReadSamplesIntoChannels(char* channel1, char* channel2, size_t numSamples)
 {
-	std::vector<char> buffer;
-	buffer.resize(CHANNEL_SPLIT_BUFFER_SIZE);
+	std::vector<short> buffer(numSamples);
+	size_t frames = read_samples(buffer.data(), numSamples) / 2;
 
-	uint8_t bytesPerChannel = is16bit ? 2 : 1;
-	uint8_t bytesPerSample = 2 * bytesPerChannel;
-	auto samplesRead = str->Read(buffer.data(), CHANNEL_SPLIT_BUFFER_SIZE) / bytesPerSample;
-	size_t totalSamples = 0;
-	if (samplesRead > 0) {
-		totalSamples = static_cast<size_t>(samplesRead);
+	for (size_t i = 0; i < frames; ++i) {
+		memcpy(channel1 + i * 2, &buffer[i * 2], 2);
+		memcpy(channel2 + i * 2, &buffer[i * 2 + 1], 2);
 	}
 
-	size_t z = 0;
-	do {
-		for (decltype(samplesRead) i = 0; i < samplesRead; ++i) {
-			auto bufferOffset = i * bytesPerSample;
-			for (uint8_t j = 0; j < bytesPerChannel; ++j) {
-				channel1[z + j] = buffer[bufferOffset + j];
-				channel2[z + j] = buffer[bufferOffset + j + 2];
-			}
-			z += bytesPerChannel;
-		}
-
-		totalSamples += samplesRead;
-		samplesRead = str->Read(buffer.data(), CHANNEL_SPLIT_BUFFER_SIZE) / bytesPerSample;
-	} while (samplesRead > 0 && totalSamples <= numSamples);
-
-	return totalSamples;
+	return frames;
 }
 
 bool WavPCMReader::Import(DataStream* stream)
@@ -168,7 +154,8 @@ bool WavPCMReader::Import(DataStream* stream)
 		return false;
 	}
 
-	samples = data_hdr.length;
+	// some files are truncated
+	samples = std::min<size_t>(data_hdr.length, str->Remains());
 	if (is16bit) {
 		samples >>= 1;
 	}

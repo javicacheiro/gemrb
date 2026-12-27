@@ -5350,7 +5350,7 @@ void GameScript::ForceAttack(Scriptable* Sender, Holder<Action> parameters)
 			scr->AddAction(GenerateActionDirect("NIDSpecial3()", static_cast<Actor*>(tar)));
 		}
 	} else {
-		scr->AddAction(fmt::format("BashDoor({})", tar->GetScriptName()));
+		scr->AddAction(fmt::format("BashDoor(\"{}\")", tar->GetScriptName()));
 	}
 }
 

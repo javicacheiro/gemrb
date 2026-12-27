@@ -226,6 +226,7 @@ void IniSpawn::PrepareSpawnPoints(const DataFileMgr* iniFile, StringView critter
 	StringView spawnPoints = iniFile->GetKeyAsString(critterName, "spawn_point");
 	if (!spawnPoints) {
 		Log(ERROR, "IniSpawn", "No spawn points defined, skipping creature: {}", critterName);
+		critter.CreFile.clear(); // critters without files are not added
 		return;
 	}
 	critter.SpawnPointsDef = StringFromView<std::string>(spawnPoints);

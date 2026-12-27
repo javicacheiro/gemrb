@@ -1045,9 +1045,7 @@ void GameScript::CreateCreatureAtLocation(Scriptable* Sender, Holder<Action> par
 	if (parameters->variable0Parameter.IsEmpty()) {
 		parameters->variable0Parameter = "LOCALSsavedlocation";
 	}
-	ieDword value = CheckVariable(Sender, parameters->string0Parameter);
-	parameters->pointParameter.y = (ieWord) (value & 0xffff);
-	parameters->pointParameter.x = (ieWord) (value >> 16);
+	parameters->pointParameter = CheckPointVariable(Sender, parameters->string0Parameter);
 	CreateCreatureCore(Sender, std::move(parameters), CC_CHECK_IMPASSABLE | CC_STRING1);
 }
 

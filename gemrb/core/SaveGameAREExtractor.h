@@ -36,6 +36,8 @@ public:
 	void registerLocation(const ResRef& resRef, unsigned long);
 	void registerNewLocation(const path_t&, unsigned long);
 	void updateSaveGame(size_t offset);
+	void changeSaveGame(Holder<SaveGame> newSaveGame);
+	int32_t detachSaveGame();
 };
 
 }

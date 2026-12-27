@@ -144,6 +144,26 @@ void SaveGameAREExtractor::registerLocation(const ResRef& resRef, unsigned long 
 	areLocations.emplace(resRef, pos);
 }
 
+// the running save was replaced by one in a different folder
+void SaveGameAREExtractor::changeSaveGame(Holder<SaveGame> newSaveGame)
+{
+	saveGame = std::move(newSaveGame);
+}
+
+// unpack everything we still need, so the running save can be deleted
+int32_t SaveGameAREExtractor::detachSaveGame()
+{
+	while (!areLocations.empty()) {
+		auto it = areLocations.cbegin();
+		const ResRef key = it->first;
+		if (extractByEntry(key, it) != GEM_OK) {
+			return GEM_ERROR;
+		}
+	}
+	saveGame.reset();
+	return GEM_OK;
+}
+
 void SaveGameAREExtractor::updateSaveGame(size_t offset)
 {
 	if (saveGame == nullptr) {

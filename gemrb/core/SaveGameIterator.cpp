@@ -553,6 +553,12 @@ int SaveGameIterator::CanSave()
 	return 0;
 }
 
+static void RemoveSaveGame(const SaveGame& game)
+{
+	DelTree(game.GetPath(), false); // remove all files from folder
+	RemoveDirectory(game.GetPath());
+}
+
 static bool CreateSavePath(path_t& path, int index, StringView slotname)
 {
 	path = PathJoin(core->config.SavePath, SaveDir());
@@ -606,7 +612,7 @@ int SaveGameIterator::CreateSaveGame(int index, bool mqs, Holder<Sprite2D> previ
 			}
 		}
 
-		DeleteSaveGame(save);
+		RemoveSaveGame(*save);
 		break;
 	}
 	path_t Path;
@@ -659,7 +665,7 @@ int SaveGameIterator::CreateSaveGame(Holder<SaveGame> save, StringView slotname,
 			}
 		}
 
-		DeleteSaveGame(save);
+		RemoveSaveGame(*save);
 		save.reset();
 	} else {
 		//leave space for autosaves
@@ -701,6 +707,10 @@ int SaveGameIterator::CreateSaveGame(Holder<SaveGame> save, StringView slotname,
 		return GEM_ERROR;
 	}
 
+	if (overrideRunning) {
+		core->saveGameAREExtractor.changeSaveGame(BuildSaveGame(ExtractFileFromPath(Path)));
+	}
+
 	// Save successful
 	displaymsg->DisplayMsgCentered(HCStrings::SaveSuccess, FT_ANY, GUIColors::XPCHANGE);
 	return GEM_OK;
@@ -712,8 +722,11 @@ void SaveGameIterator::DeleteSaveGame(const Holder<SaveGame>& game) const
 		return;
 	}
 
-	DelTree(game->GetPath(), false); // remove all files from folder
-	RemoveDirectory(game->GetPath());
+	if (core->saveGameAREExtractor.isRunningSaveGame(*game) && core->saveGameAREExtractor.detachSaveGame() != GEM_OK) {
+		Log(ERROR, "SaveGameIterator", "Couldn't unpack the areas of the loaded save, not deleting it!");
+		return;
+	}
+	RemoveSaveGame(*game);
 }
 
 }

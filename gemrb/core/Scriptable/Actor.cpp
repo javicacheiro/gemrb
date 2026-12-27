@@ -8620,7 +8620,14 @@ bool Actor::UpdateDrawingState()
 
 		bool endReached = vvc->UpdateDrawingState(GetOrientation());
 		if (endReached) {
-			vfxDict.erase(vfxDict.find(vvc->ResName)); // make sure to delete only one element
+			// make sure to delete only the matching element
+			auto range = vfxDict.equal_range(vvc->ResName);
+			for (auto entry = range.first; entry != range.second; ++entry) {
+				if (entry->second == vvc.get()) {
+					vfxDict.erase(entry);
+					break;
+				}
+			}
 			it = vfxQueue.erase(it);
 			continue;
 		}
@@ -9311,7 +9318,8 @@ String Actor::GetSoundFolder(int full, const ResRef& overrideSet) const
 
 bool Actor::HasVVCCell(const ResRef& resource) const
 {
-	return GetVVCCells(resource).first != vfxDict.end();
+	auto range = GetVVCCells(resource);
+	return range.first != range.second;
 }
 
 bool VVCSort(const std::unique_ptr<ScriptedAnimation>& lhs, const std::unique_ptr<ScriptedAnimation>& rhs)

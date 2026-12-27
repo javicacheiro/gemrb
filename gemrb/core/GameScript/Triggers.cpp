@@ -3986,7 +3986,7 @@ int GameScript::TimeOfDay(Scriptable* /*Sender*/, const Trigger* parameters)
 
 static int Bones(ieDword value)
 {
-	return core->Roll((value & 0xf000) >> 12, (value & 0xff0) >> 8, value & 15);
+	return core->Roll((value & 0xf000) >> 12, (value & 0xff0) >> 4, value & 15);
 }
 
 //this is a PST action, it's using delta.ids, not diffmode.ids

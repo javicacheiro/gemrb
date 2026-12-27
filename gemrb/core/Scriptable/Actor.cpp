@@ -7880,7 +7880,7 @@ int Actor::HandleDamageTypeMods(int dmgType, Actor* attacker, int& damage, ieDwo
 		// for actors we need special care for damage reduction - traps (...) don't have enchanted weapons
 		if (attacker && it->second.reduction) {
 			// disregard other resistance boni when checking whether to skip reduction
-			resisted = GetDamageReduction(it->second.resist_stat, weaponEnchantment);
+			resisted += GetDamageReduction(it->second.resist_stat, weaponEnchantment);
 			// check if we're dealing with special missile types
 			if (dmgType == DAMAGE_PIERCINGMISSILE) {
 				resisted += static_cast<int>(GetSafeStat(IE_RESISTPIERCING));

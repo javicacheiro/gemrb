@@ -1091,7 +1091,7 @@ def OpenLevelUpWindow ():
 
 		# Thac0
 		# Multi class use the primary class level to determine Thac0
-		Thac0 = GetThac0 (Class, PrimNextLevel)
+		Thac0 = GetThac0 ("FIGHTER", PrimNextLevel)
 		# Is the new thac0 better than old? (The smaller the better)
 		if Thac0 < GemRB.GetPlayerStat (pc, IE_TOHIT, 1):
 			Thac0Updated = True

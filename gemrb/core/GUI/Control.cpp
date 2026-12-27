@@ -242,6 +242,7 @@ View::UniqueDragOp Control::DragOperation()
 	if (SupportsAction(key)) {
 		// we have to use a timer so that the dragop is set before the callback is called
 		EventHandler h = [this, key]() {
+			actionTimer = nullptr; // it only fires once and is then destroyed
 			return actions[key](this);
 		};
 

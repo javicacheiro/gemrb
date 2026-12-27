@@ -1320,13 +1320,15 @@ void GameScript::MoveToPoint(Scriptable* Sender, Holder<Action> parameters)
 
 	// iwd2 is the only one with special handling:
 	// -2 is used as HomeLocation; no other unusual values are used
-	if (parameters->pointParameter.x < 0) {
-		parameters->pointParameter = actor->HomeLocation;
+	// NOTE: the action can be shared with other actors, so don't modify it
+	Point dest = parameters->pointParameter;
+	if (dest.x < 0) {
+		dest = actor->HomeLocation;
 	}
 
 	// try the actual move, if we are not already moving there
-	if (!actor->InMove() || actor->Destination != parameters->pointParameter) {
-		actor->WalkTo(parameters->pointParameter, parameters->int0Parameter);
+	if (!actor->InMove() || actor->Destination != dest) {
+		actor->WalkTo(dest, parameters->int0Parameter);
 	}
 
 	// give up if we can't move there (no path was found)
@@ -7846,7 +7848,7 @@ void GameScript::AddStoreItem(Scriptable* /*Sender*/, Holder<Action> parameters)
 	itm->Flags |= parameters->int1Parameter; // should we just set instead?
 
 	// we could complicate and take item->MaxStackAmount into account, but AddItem can take care of everything
-	while (parameters->int0Parameter--) {
+	for (int i = 0; i < parameters->int0Parameter; i++) {
 		store->AddItem(itm);
 	}
 	delete itm;

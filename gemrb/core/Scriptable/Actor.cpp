@@ -9793,7 +9793,7 @@ int Actor::GetSneakAttackDamage(Actor* target, const WeaponInfo& wi, int& multip
 		dodgy = false;
 	}
 
-	if (!target->Modified[IE_DISABLEBACKSTAB] && !weaponImmunity && !dodgy) {
+	if (target->Modified[IE_DISABLEBACKSTAB] || weaponImmunity || dodgy) {
 		if (core->HasFeedback(FT_COMBAT)) displaymsg->DisplayConstantString(HCStrings::BackstabFail, GUIColors::WHITE);
 		return 0;
 	}

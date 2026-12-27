@@ -446,7 +446,7 @@ size_t Font::RenderLine(const String& line, const Region& lineRgn,
 			// process glyphs in word
 			currChar = word[i];
 			// for now, silently skip chars we cannot serve
-			if (currChar > AtlasIndex.size()) {
+			if (currChar >= AtlasIndex.size()) {
 				continue;
 			}
 			if (currChar == u'\r' || currChar == u'\n') {

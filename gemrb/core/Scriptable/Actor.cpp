@@ -2677,7 +2677,7 @@ Actor::stats_t Actor::ResetStats(bool init)
 	}
 	spellbook.ClearBonus();
 	BardSong.Reset();
-	projectileImmunity.clear();
+	std::fill(projectileImmunity.begin(), projectileImmunity.end(), false);
 
 	if (PCStats) {
 		PCStats->States = PCStatsStruct::StateArray();
@@ -10531,8 +10531,10 @@ ieDword Actor::ImmuneToProjectile(ieDword projectile) const
 
 void Actor::AddProjectileImmunity(ieDword projectile)
 {
-	std::vector<bool>::reference proBit = projectileImmunity[projectile];
-	proBit = true;
+	if (projectile >= projectileImmunity.size()) {
+		return;
+	}
+	projectileImmunity[projectile] = true;
 }
 
 //2nd edition rules

@@ -209,7 +209,7 @@ void Projectile::GetSmokeAnim()
 	}
 	//turn off smoke animation if its animation was not found
 	//you might want to issue some warning here
-	travelData.flags &= TravelData::PTF_SMOKE;
+	travelData.flags &= ~TravelData::PTF_SMOKE;
 }
 // load animations, start sound
 void Projectile::Setup()

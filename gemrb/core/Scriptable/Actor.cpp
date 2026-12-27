@@ -9716,7 +9716,7 @@ void Actor::ModifyWeaponDamage(const WeaponInfo& wi, Actor* target, int& damage,
 
 		// crippling strike HoW or EE-style
 		int spellPower = level;
-		if (!BackstabResRef.IsEmpty()) { // ee externalization
+		if (!BackstabResRef.IsEmpty() && !IsStar(BackstabResRef)) { // ee externalization
 			static const AutoTable cripTable = gamedata->LoadTable("crippstr", true);
 			if (cripTable && CFGCache.preferSneakAttack) {
 				std::string rowName = GetClassName(GetActiveClass());

@@ -967,7 +967,7 @@ inline int HandlePercentageDamage(Effect* fx, const Actor* target)
 	int damage = 0;
 	if (fx->Parameter2 == RPD_PERCENT && fx->FirstApply) {
 		// distribute the damage to one second intervals
-		int seconds = (fx->Duration - core->GetGame()->GameTime) / core->Time.defaultTicksPerSec;
+		int seconds = std::max<int>(1, (fx->Duration - core->GetGame()->GameTime) / core->Time.defaultTicksPerSec);
 		damage = target->GetStat(IE_MAXHITPOINTS) * fx->Parameter1 / 100;
 		fx->Parameter1 = static_cast<ieDword>(damage / seconds);
 	}

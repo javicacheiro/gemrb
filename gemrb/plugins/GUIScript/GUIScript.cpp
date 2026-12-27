@@ -6432,7 +6432,7 @@ static PyObject* SetSpellIcon(Button* btn, const ResRef& SpellResRef, int type, 
 	}
 
 	ResRef iconResRef;
-	if (type) {
+	if (type && !spell->ext_headers.empty()) {
 		iconResRef = spell->ext_headers[0].memorisedIcon;
 	} else {
 		iconResRef = spell->SpellbookIcon;
@@ -8391,8 +8391,9 @@ static PyObject* GemRB_GetSpell(PyObject* /*self*/, PyObject* args)
 	PyDict_SetItemString(dict, "SpellSecondary", DecRef(PyLong_FromLong, spell->SecondaryType));
 	PyDict_SetItemString(dict, "SpellLevel", DecRef(PyLong_FromLong, spell->SpellLevel));
 	PyDict_SetItemString(dict, "Completion", DecRef(PyString_FromResRef, spell->CompletionSound));
-	PyDict_SetItemString(dict, "SpellTargetType", DecRef(PyLong_FromLong, spell->GetExtHeader(0)->Target));
-	PyDict_SetItemString(dict, "SpellLocation", DecRef(PyLong_FromLong, spell->GetExtHeader(0)->Location));
+	const SPLExtHeader* header = spell->GetExtHeader(0); // can be missing in passive spells
+	PyDict_SetItemString(dict, "SpellTargetType", DecRef(PyLong_FromLong, header ? header->Target : 0));
+	PyDict_SetItemString(dict, "SpellLocation", DecRef(PyLong_FromLong, header ? header->Location : 0));
 	PyDict_SetItemString(dict, "HeaderFlags", DecRef(PyLong_FromLong, spell->Flags));
 	PyDict_SetItemString(dict, "NonHostile", DecRef(PyLong_FromLong, !(spell->Flags & SF_HOSTILE) && !spell->ContainsDamageOpcode()));
 	PyDict_SetItemString(dict, "SpellResRef", DecRef(PyString_FromResRef, spell->Name));

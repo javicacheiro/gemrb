@@ -53,7 +53,7 @@ bool SDLSoundBufferHandle::Disposable()
 		}
 	}
 
-	return playing;
+	return !playing;
 }
 
 void SDLSoundBufferHandle::AssignChannel(int channel)

@@ -240,7 +240,7 @@ static int ResolveSpellName(const ResRef& name, int level, ieIWD2SpellType type)
 //input: index, level, type, kit
 static const ResRef& ResolveSpellIndex(int index, int level, ieIWD2SpellType type, int kit)
 {
-	size_t limit = 1000000;
+	size_t limit = splList.size();
 	switch (type) {
 		case IE_IWD2_SPELL_INNATE:
 			limit = innlist.size();
@@ -258,7 +258,7 @@ static const ResRef& ResolveSpellIndex(int index, int level, ieIWD2SpellType typ
 			break;
 	}
 
-	if (level >= MAX_SPELL_LEVEL || index >= static_cast<int>(limit)) {
+	if (level >= MAX_SPELL_LEVEL || index < 0 || index >= static_cast<int>(limit)) {
 		return EmptyResRef;
 	}
 

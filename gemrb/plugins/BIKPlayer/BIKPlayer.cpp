@@ -296,9 +296,7 @@ int BIKPlayer::sound_init()
 		return 0;
 	}
 
-	if (header.audioflag & BINK_AUD_STEREO) {
-		header.channels = 2;
-	}
+	header.channels = header.audioflag & BINK_AUD_STEREO ? 2 : 1;
 
 	/* determine frame length */
 	if (sample_rate < 22050) {

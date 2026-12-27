@@ -693,7 +693,7 @@ const TriggerEntry* Scriptable::GetMatchingTrigger(unsigned short id, unsigned i
 }
 
 // handle wild surge projectile modifiers
-void Scriptable::ModifyProjectile(std::unique_ptr<Projectile>& pro, Spell* spl, ieDword tgt, int level)
+void Scriptable::ModifyProjectile(std::unique_ptr<Projectile>& pro, Spell* spl, ieDword& tgt, int level)
 {
 	Actor* caster = Scriptable::As<Actor>(this);
 	assert(caster);
@@ -737,7 +737,8 @@ void Scriptable::ModifyProjectile(std::unique_ptr<Projectile>& pro, Spell* spl, 
 				}
 			}
 			if (tgt) {
-				objects.LastSpellTarget = newact->GetGlobalID();
+				tgt = newact->GetGlobalID();
+				objects.LastSpellTarget = tgt;
 				objects.LastTargetPos = newact->Pos;
 			} else {
 				// no better idea; I wonder if the original randomized point targets at all
@@ -759,14 +760,6 @@ void Scriptable::ModifyProjectile(std::unique_ptr<Projectile>& pro, Spell* spl, 
 			break;
 		default: //0 - do nothing
 			break;
-	}
-
-	// apply the saving throw mod
-	if (caster->wildSurgeMods.saving_throw_mod) {
-		seh = &spl->ext_headers[SpellHeader];
-		for (Effect& feature : seh->features) {
-			feature.SavingThrowBonus += caster->wildSurgeMods.saving_throw_mod;
-		}
 	}
 
 	// change the projectile
@@ -815,6 +808,13 @@ void Scriptable::CreateProjectile(const ResRef& spellResRef, ieDword tgt, int le
 			// seriously, wild surges and EE in the same game?
 			// anyway, it would be too many duplications
 			projectileCount = 2;
+		}
+
+		// apply the saving throw mod from wild surges before the effects get copied to the projectile
+		if (caster->wildSurgeMods.saving_throw_mod) {
+			for (Effect& feature : spl.ext_headers[SpellHeader].features) {
+				feature.SavingThrowBonus += caster->wildSurgeMods.saving_throw_mod;
+			}
 		}
 	}
 

@@ -4536,9 +4536,10 @@ int Actor::Damage(int damage, int damagetype, Scriptable* hitter, int modtype, i
 		AddTrigger(TriggerEntry(trigger_hitby, objects.LastHitter, damagetype)); // FIXME: currently lastdamager, should it always be set regardless of damage?
 
 		// impact morale when hp thresholds (50 %, 25 %) are crossed for the first time
-		int currentRatio = 100 * chp / (signed) BaseStats[IE_MAXHITPOINTS];
-		int newRatio = 100 * (chp + damage) / (signed) BaseStats[IE_MAXHITPOINTS];
-		if (ShouldModifyMorale()) {
+		int maxHP = (signed) BaseStats[IE_MAXHITPOINTS];
+		if (maxHP > 0 && ShouldModifyMorale()) { // some creatures have a max of 0
+			int currentRatio = 100 * chp / maxHP;
+			int newRatio = 100 * (chp - damage) / maxHP;
 			if (currentRatio > 50 && newRatio < 25) {
 				SetBase(IE_MORALE, GetBase(IE_MORALE) - 4);
 			} else if (currentRatio > 50 && newRatio < 50) {

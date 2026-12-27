@@ -57,9 +57,13 @@ path_t TypeExt(SClass_ID type)
 		{ IE_WAV_CLASS_ID, "wav" },
 		{ IE_WED_CLASS_ID, "wed" },
 		{ IE_WFX_CLASS_ID, "wfx" },
-		{ IE_WMP_CLASS_ID, "wmp" },
-		{ IE_BIO_CLASS_ID, core->HasFeature(GFFlags::BIOGRAPHY_RES) ? "res" : "bio" }
+		{ IE_WMP_CLASS_ID, "wmp" }
 	};
+
+	// depends on the game, so it can't be in the static table
+	if (type == IE_BIO_CLASS_ID) {
+		return core->HasFeature(GFFlags::BIOGRAPHY_RES) ? "res" : "bio";
+	}
 
 	const auto extIt = extensions.find(type);
 	if (extIt == extensions.end()) {

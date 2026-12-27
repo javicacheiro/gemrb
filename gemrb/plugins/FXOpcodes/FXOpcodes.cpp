@@ -7508,7 +7508,7 @@ int fx_remove_projectile(Scriptable* Owner, Actor* target, Effect* fx)
 
 		size_t cnt = area->GetProjectileCount(piter);
 		while (cnt--) {
-			auto pro = piter->get();
+			auto pro = (piter++)->get();
 			if ((pro->GetType() == projectile) && pro->PointInRadius(fx->Pos)) {
 				pro->Cleanup();
 			}

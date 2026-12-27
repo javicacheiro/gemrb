@@ -1589,8 +1589,7 @@ void AttackCore(Scriptable* Sender, Scriptable* target, int flags)
 		attacker->StopAttack();
 		attacker->inventory.EquipBestWeapon(EQUIP_MELEE);
 		Sender->ReleaseCurrentAction();
-		assert(tar);
-		attacker->AddTrigger(TriggerEntry(trigger_unusable, tar->GetGlobalID()));
+		attacker->AddTrigger(TriggerEntry(trigger_unusable, target->GetGlobalID()));
 		Log(WARNING, "AttackCore", "Weapon unusable: {}!", fmt::WideToChar { attacker->GetName() });
 		return;
 	}

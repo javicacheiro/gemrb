@@ -57,6 +57,10 @@ bool BMPImporter::Import(DataStream* str)
 	size.w = tmp;
 	str->ReadDword(tmp);
 	size.h = tmp;
+	if (size.w <= 0 || size.h <= 0) {
+		Log(ERROR, "BMPImporter", "Unsupported image size: {}x{}", size.w, size.h);
+		return false;
+	}
 	str->ReadWord(Planes);
 	str->ReadWord(BitCount);
 	str->ReadDword(Compression);
@@ -126,7 +130,7 @@ bool BMPImporter::Import(DataStream* str)
 			PaddedRowLength = size.w * BitCount / 8;
 			break;
 		case 4:
-			PaddedRowLength = (size.w >> 1);
+			PaddedRowLength = (size.w + 1) >> 1;
 			break;
 		default:
 			Log(ERROR, "BMPImporter", "BitCount {} is not supported.", BitCount);

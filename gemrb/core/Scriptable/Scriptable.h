@@ -269,6 +269,7 @@ public:
 	int CurrentActionState = 0;
 	ieDword CurrentActionTarget = 0;
 	bool CurrentActionInterruptible = true;
+	bool CurrentActionCasting = false; // did a spell action already start casting?
 	ieDword CurrentActionTicks = 0;
 
 	std::array<Holder<GameScript>, MAX_SCRIPTS> Scripts {};

@@ -500,6 +500,7 @@ void Scriptable::ReleaseCurrentAction()
 	CurrentActionState = 0;
 	CurrentActionTarget = 0;
 	CurrentActionInterruptible = true;
+	CurrentActionCasting = false;
 	CurrentActionTicks = 0;
 }
 

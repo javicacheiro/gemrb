@@ -2292,7 +2292,7 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		}
 	}
 	if (!Sender->CurrentActionTicks) {
-		parameters->int2Parameter = 1;
+		Sender->CurrentActionCasting = false;
 	}
 
 	// use the passed level instead of the caster's casting level
@@ -2324,7 +2324,6 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 
 	Scriptable* tar = GetStoredActorFromObject(Sender, parameters, seeflag);
 	if (!tar) {
-		parameters->int2Parameter = 0;
 		Sender->ReleaseCurrentAction();
 		if (act) {
 			act->SetStance(IE_ANI_READY);
@@ -2381,7 +2380,7 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		gamedata->FreeSpell(spl, Sender->SpellResRef, false);
 	}
 
-	if ((flags & SC_AURA_CHECK) && parameters->int2Parameter && Sender->AuraPolluted()) {
+	if ((flags & SC_AURA_CHECK) && !Sender->CurrentActionCasting && Sender->AuraPolluted()) {
 		return;
 	}
 
@@ -2393,7 +2392,7 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 	Sender->CurrentActionInterruptible = false;
 
 	int duration;
-	if (!parameters->int2Parameter) {
+	if (Sender->CurrentActionCasting) {
 		duration = Sender->CurrentActionState--;
 	} else {
 		duration = Sender->CastSpell(tar, flags & SC_DEPLETE, flags & SC_INSTANT, flags & SC_NOINTERRUPT, level);
@@ -2401,13 +2400,12 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 	if (Sender->Type == ST_DOOR) duration = 0;
 	if (duration == -1) {
 		// some kind of error
-		parameters->int2Parameter = 0;
 		Sender->ReleaseCurrentAction();
 		return;
 	} else if (duration > 0) {
-		if (parameters->int2Parameter) {
+		if (!Sender->CurrentActionCasting) {
 			Sender->CurrentActionState = duration;
-			parameters->int2Parameter = 0;
+			Sender->CurrentActionCasting = true;
 		}
 		if (!(flags & SC_NOINTERRUPT) && InterruptSpellcasting(Sender)) {
 			parameters->int2Parameter = 0;
@@ -2416,7 +2414,6 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		return;
 	}
 	if (!(flags & SC_NOINTERRUPT) && InterruptSpellcasting(Sender)) {
-		parameters->int2Parameter = 0;
 		Sender->ReleaseCurrentAction();
 		return;
 	}
@@ -2430,7 +2427,6 @@ void SpellCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 	} else {
 		Log(ERROR, "GameScript", "SpellCore: Action ({}) lost target somewhere!", parameters->actionID);
 	}
-	parameters->int2Parameter = 0;
 	Sender->ReleaseCurrentAction();
 }
 
@@ -2454,7 +2450,7 @@ void SpellPointCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		}
 	}
 	if (!Sender->CurrentActionTicks) {
-		parameters->int2Parameter = 1;
+		Sender->CurrentActionCasting = false;
 	}
 
 	// use the passed level instead of the caster's casting level
@@ -2505,7 +2501,7 @@ void SpellPointCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		act->SetModal(Modal::None);
 	}
 
-	if ((flags & SC_AURA_CHECK) && parameters->int2Parameter && Sender->AuraPolluted()) {
+	if ((flags & SC_AURA_CHECK) && !Sender->CurrentActionCasting && Sender->AuraPolluted()) {
 		return;
 	}
 
@@ -2517,7 +2513,7 @@ void SpellPointCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 	Sender->CurrentActionInterruptible = false;
 
 	int duration;
-	if (!parameters->int2Parameter) {
+	if (Sender->CurrentActionCasting) {
 		duration = Sender->CurrentActionState--;
 	} else {
 		duration = Sender->CastSpellPoint(parameters->pointParameter, flags & SC_DEPLETE, flags & SC_INSTANT, flags & SC_NOINTERRUPT, level);
@@ -2528,9 +2524,9 @@ void SpellPointCore(Scriptable* Sender, Holder<Action>parameters, int flags)
 		Sender->ReleaseCurrentAction();
 		return;
 	} else if (duration > 0) {
-		if (parameters->int2Parameter) {
+		if (!Sender->CurrentActionCasting) {
 			Sender->CurrentActionState = duration;
-			parameters->int2Parameter = 0;
+			Sender->CurrentActionCasting = true;
 		}
 		if (!(flags & SC_NOINTERRUPT) && InterruptSpellcasting(Sender)) {
 			Sender->ReleaseCurrentAction();

@@ -1310,11 +1310,9 @@ void BeginDialog(Scriptable* Sender, const Holder<Action> parameters, int Flags)
 	}
 
 	if (speaker != target) {
-		if (swap) {
-			Scriptable* tmp = tar;
-			tar = scr;
-			scr = tmp;
-		} else if (!(Flags & BD_INTERRUPT)) {
+		// swapping sides for the sender's own dialog doesn't mean non-party targets can be disturbed
+		bool checkBusy = !swap || (speaker && !target->InParty);
+		if (checkBusy && !(Flags & BD_INTERRUPT)) {
 			// added CurrentAction as part of blocking action fixes
 			if (tar->GetCurrentAction() || tar->GetNextAction()) {
 				core->GetTokenDictionary()["TARGET"] = target->GetName();
@@ -1322,6 +1320,11 @@ void BeginDialog(Scriptable* Sender, const Holder<Action> parameters, int Flags)
 				Sender->ReleaseCurrentAction();
 				return;
 			}
+		}
+		if (swap) {
+			Scriptable* tmp = tar;
+			tar = scr;
+			scr = tmp;
 		}
 	}
 

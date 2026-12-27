@@ -72,7 +72,7 @@ std::unique_ptr<ScriptedAnimation> VEFObject::CreateCell(const ResRef& res, ieDw
 {
 	auto sca = gamedata->GetScriptedAnimation(res, false);
 	if (sca && end != 0xffffffff) {
-		sca->SetDefaultDuration(core->Time.defaultTicksPerSec * (end - start));
+		sca->SetDefaultDuration(end - start); // both are already in ticks
 	}
 	return sca;
 }
@@ -113,7 +113,7 @@ void VEFObject::CreateObjectFromEntry(ScheduleEntry& entry) const
 			// intentional fallthrough
 		case VEFTypes::BAM: // just a BAM
 		case VEFTypes::VVC: // videocell (can contain a BAM)
-			entry.sptr = CreateCell(entry.resourceName, entry.length, entry.start);
+			entry.sptr = CreateCell(entry.resourceName, entry.start, entry.length);
 			break;
 		default:;
 	}

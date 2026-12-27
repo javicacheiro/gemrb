@@ -6595,12 +6595,12 @@ int fx_cast_spell_on_condition(Scriptable* Owner, Actor* target, Effect* fx)
 		case COND_NEAR4:
 			// PersonalSpaceDistance([ANYONE], 4)
 			nearest = GetNearestOf(map, target, ORIGIN_SEES_ENEMY);
-			condition = nearest && WithinPersonalRange(target, actor, 4);
+			condition = nearest && WithinPersonalRange(nearest, target, 4);
 			break;
 		case COND_NEAR10:
 			// PersonalSpaceDistance([ANYONE], 10)
 			nearest = GetNearestOf(map, target, ORIGIN_SEES_ENEMY);
-			condition = nearest && WithinPersonalRange(target, actor, 10);
+			condition = nearest && WithinPersonalRange(nearest, target, 10);
 			break;
 		case COND_EVERYROUND:
 			condition = true;
@@ -6634,7 +6634,7 @@ int fx_cast_spell_on_condition(Scriptable* Owner, Actor* target, Effect* fx)
 			break;
 		case COND_DIED_ME:
 			// Die()
-			condition = target->GetMatchingTrigger(trigger_die, TEF_PROCESSED_EFFECTS);
+			entry = target->GetMatchingTrigger(trigger_die, TEF_PROCESSED_EFFECTS);
 			per_round = false;
 			break;
 		case COND_DIED_ANY:
@@ -6644,7 +6644,7 @@ int fx_cast_spell_on_condition(Scriptable* Owner, Actor* target, Effect* fx)
 			break;
 		case COND_TURNEDBY:
 			// TurnedBy([ANYONE])
-			condition = target->GetMatchingTrigger(trigger_turnedby, TEF_PROCESSED_EFFECTS);
+			entry = target->GetMatchingTrigger(trigger_turnedby, TEF_PROCESSED_EFFECTS);
 			per_round = false;
 			break;
 		case COND_HP_LT:
@@ -6684,7 +6684,7 @@ int fx_cast_spell_on_condition(Scriptable* Owner, Actor* target, Effect* fx)
 		fx->Parameter5 = 0;
 	} else {
 		// This is a normal trigger which gets a single opportunity every frame.
-		condition = (entry != nullptr);
+		condition = condition || entry != nullptr;
 
 		// make sure we don't apply once per tick to the same target, potentially triggering 2 actor recursion
 		// there could be more than one tick in between successful triggers; trying with a half a round limit

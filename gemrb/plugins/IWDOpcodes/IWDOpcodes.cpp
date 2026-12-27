@@ -2352,7 +2352,8 @@ static int fx_overlay_iwd(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 static int fx_resilient_sphere(Scriptable* /*Owner*/, Actor* target, Effect* /*fx*/)
 {
 	// print("fx_resilient_sphere(%2d)", fx->Opcode);
-	target->SetSpellState(SS_HELD | SS_RESILIENT);
+	target->SetSpellState(SS_HELD);
+	target->SetSpellState(SS_RESILIENT);
 	STATE_SET(STATE_HELPLESS);
 	if (core->HasFeature(GFFlags::ENHANCED_EFFECTS)) {
 		target->AddPortraitIcon(PI::RESILIENT);

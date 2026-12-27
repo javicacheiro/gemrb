@@ -8134,7 +8134,7 @@ int fx_uncanny_dodge(Scriptable* /*Owner*/, Actor* target, Effect* fx)
 	} else if (val == 0) {
 		STAT_SET(IE_UNCANNY_DODGE, 0);
 	} else if (val <= mask) {
-		STAT_SET(IE_UNCANNY_DODGE, val | high);
+		STAT_SET(IE_UNCANNY_DODGE, val | (high << 8));
 	} else if (val > mask) {
 		STAT_SET(IE_UNCANNY_DODGE, val | stat);
 	}

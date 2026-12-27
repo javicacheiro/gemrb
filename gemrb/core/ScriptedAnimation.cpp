@@ -565,8 +565,8 @@ bool ScriptedAnimation::UpdateDrawingState(orient_t orientation)
 		SetOrientation(orientation);
 	}
 
-	if (twin) {
-		twin->UpdateDrawingState(orientation);
+	if (twin && twin->UpdateDrawingState(orientation)) {
+		twin.reset();
 	}
 
 	if (UpdatePhase()) {

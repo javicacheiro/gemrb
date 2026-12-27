@@ -28,6 +28,8 @@ TEST(UTF8ComparisonTest, UTF8stricmpEquality)
 
 	EXPECT_TRUE(UTF8_stricmp("äbc", "äbc"));
 	EXPECT_TRUE(UTF8_stricmp("äbc", "ÄBC"));
+	EXPECT_FALSE(UTF8_stricmp("café", "cafè"));
+	EXPECT_FALSE(UTF8_stricmp("日本", "日木"));
 	EXPECT_TRUE(UTF8_stricmp("", ""));
 
 	EXPECT_FALSE(UTF8_stricmp("abc", nullptr));

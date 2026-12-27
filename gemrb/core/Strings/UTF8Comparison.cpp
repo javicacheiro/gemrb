@@ -66,11 +66,11 @@ bool UTF8_stricmp(const char* a, const char* b)
 			auto getCodepoint = [](const unsigned char* it, uint8_t length) -> wchar_t {
 				switch (length) {
 					case 4:
-						return ((0x7 | *it) << 24) | ((0x3F | *(it + 1)) << 16) | ((0x3F | *(it + 2)) << 8) | (0x3F | *(it + 3));
+						return ((0x7 & *it) << 18) | ((0x3F & *(it + 1)) << 12) | ((0x3F & *(it + 2)) << 6) | (0x3F & *(it + 3));
 					case 3:
-						return ((0xF | *it) << 16) | ((0x3F | *(it + 1)) << 8) | (0x3F | *(it + 2));
+						return ((0xF & *it) << 12) | ((0x3F & *(it + 1)) << 6) | (0x3F & *(it + 2));
 					default:
-						return ((0x1F | *it) << 8) | (0x3F | *(it + 1));
+						return ((0x1F & *it) << 6) | (0x3F & *(it + 1));
 				}
 			};
 

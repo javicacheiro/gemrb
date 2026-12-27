@@ -7928,11 +7928,12 @@ void GameScript::SetZoomViewport(Scriptable* /*Sender*/, Holder<Action> paramete
 	int gcWidth = wm->GetGameWindow()->Frame().w;
 	int newWidth = parameters->pointParameter.x;
 	int bestScale = -1;
-	int minDiff = gcWidth * 150 / 100 - newWidth;
+	int minDiff = std::abs(gcWidth * 150 / 100 - newWidth);
 	for (int i = 0; i < 27; i++) {
 		int scale = 20 + i * 5; // mimicking GameControl::GetScalePercent()
-		if (gcWidth * scale / 100 - newWidth < minDiff) {
-			minDiff = gcWidth * scale / 100 - newWidth;
+		int diff = std::abs(gcWidth * scale / 100 - newWidth);
+		if (diff < minDiff) {
+			minDiff = diff;
 			bestScale = scale;
 		}
 	}

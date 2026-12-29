@@ -34,11 +34,15 @@ static int ParseInt(const char*& src)
 	return atoi(number);
 }
 
-static void ParseString(const char*& src, char* tmp)
+// stores at most size characters and skips the rest
+static void ParseString(const char*& src, char* tmp, size_t size)
 {
 	while (*src != '"' && *src) {
-		*tmp = *src;
-		tmp++;
+		if (size) {
+			*tmp = *src;
+			tmp++;
+			size--;
+		}
 		src++;
 	}
 	*tmp = 0;
@@ -73,7 +77,7 @@ static Holder<Object> DecodeObject(const std::string& line)
 		cursor++; // skip "
 	}
 
-	ParseString(cursor, oB->objectName.begin());
+	ParseString(cursor, oB->objectName.begin(), StringParam::Size);
 	// HACK for iwd2 AddExperiencePartyCR
 	if (oB->objectName == "0.0.0.0 ") {
 		oB->objectName.Reset();
@@ -112,12 +116,12 @@ static Holder<Trigger> ReadTrigger(DataStream* stream)
 	Holder<Trigger> tR = MakeHolder<Trigger>();
 	// this exists only in PST?
 	if (HasTriggerPoint) {
-		sscanf(line.data(), R"(%hu %d %d %d %d [%d,%d] "%[^"]" "%[^"]" OB)",
+		sscanf(line.data(), R"(%hu %d %d %d %d [%d,%d] "%64[^"]" "%64[^"]" OB)",
 		       &tR->triggerID, &tR->int0Parameter, &tR->flags,
 		       &tR->int1Parameter, &tR->int2Parameter, &tR->pointParameter.x,
 		       &tR->pointParameter.y, tR->string0Parameter.begin(), tR->string1Parameter.begin());
 	} else {
-		sscanf(line.data(), R"(%hu %d %d %d %d "%[^"]" "%[^"]" OB)",
+		sscanf(line.data(), R"(%hu %d %d %d %d "%64[^"]" "%64[^"]" OB)",
 		       &tR->triggerID, &tR->int0Parameter, &tR->flags,
 		       &tR->int1Parameter, &tR->int2Parameter, tR->string0Parameter.begin(),
 		       tR->string1Parameter.begin());
@@ -246,7 +250,7 @@ Holder<Response> GameScript::ReadResponse(DataStream* stream)
 		}
 
 		stream->ReadLine(line);
-		sscanf(line.data(), R"(%d %d %d %d %d"%[^"]" "%[^"]" AC)",
+		sscanf(line.data(), R"(%d %d %d %d %d"%64[^"]" "%64[^"]" AC)",
 		       &aC->int0Parameter, &aC->pointParameter.x, &aC->pointParameter.y,
 		       &aC->int1Parameter, &aC->int2Parameter, aC->string0Parameter.begin(),
 		       aC->string1Parameter.begin());

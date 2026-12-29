@@ -396,8 +396,11 @@ int BIKPlayer::video_init()
 	c_pic = &c_frames[0];
 	c_last = &c_frames[1];
 
-	c_pic->get_buffer(header.width, header.height);
-	c_last->get_buffer(header.width, header.height);
+	// the decoder writes whole 8x8 blocks, also for the chroma planes with half the size
+	int alignedWidth = (header.width + 15) & ~15;
+	int alignedHeight = (header.height + 15) & ~15;
+	c_pic->get_buffer(alignedWidth, alignedHeight);
+	c_last->get_buffer(alignedWidth, alignedHeight);
 
 
 	ff_init_scantable(&c_scantable, bink_scan);

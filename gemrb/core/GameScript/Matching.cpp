@@ -74,6 +74,10 @@ static inline Targets* DoObjectFiltering(const Scriptable* Sender, Targets* tgts
 		int filterid = oC->objectFilters[i];
 		if (!filterid) break;
 		if (filterid < 0) continue;
+		if (filterid >= MAX_OBJECTS) {
+			Log(WARNING, "GameScript", "Invalid object filter: {}", filterid);
+			continue;
+		}
 
 		ObjectFunction func = objects[filterid];
 		if (!func) {

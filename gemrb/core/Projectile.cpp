@@ -63,7 +63,7 @@ AnimArray Projectile::CreateAnimations(const ResRef& bam, ieByte seq)
 	if (Aim > maxCycle) Aim = maxCycle;
 
 	if (ExtFlags & PEF_PILLAR) {
-		Aim = maxCycle;
+		Aim = std::min<ieByte>(maxCycle, MAX_ORIENT);
 		return CreateCompositeAnimation(*af, seq);
 	} else {
 		return CreateOrientedAnimations(*af, seq);

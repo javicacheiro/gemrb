@@ -50,10 +50,11 @@ bool MUSImporter::OpenPlaylist(const ieVariable& name)
 	std::string line;
 
 	auto fillVar = [&i, &len, &line](MUSString& var) {
-		int p = 0;
+		size_t p = 0;
 		while (i < len) {
 			if (!isblank(line[i])) {
-				var[p++] = line[i++];
+				if (p < var.Size) var[p++] = line[i];
+				i++;
 			} else {
 				break;
 			}
@@ -79,7 +80,7 @@ bool MUSImporter::OpenPlaylist(const ieVariable& name)
 
 	str->ReadLine(line);
 	PLName = line;
-	size_t c = line.length();
+	size_t c = PLName.length();
 	while (c > 0) {
 		if (isblank(PLName[c - 1]))
 			PLName[c - 1] = 0;
@@ -90,16 +91,17 @@ bool MUSImporter::OpenPlaylist(const ieVariable& name)
 
 	str->ReadLine(line, 5);
 	int count = atoi(line.c_str());
-	while (count != 0) {
+	while (count > 0) {
 		str->ReadLine(line);
 		len = line.length();
 		i = 0;
-		int p = 0;
+		size_t p = 0;
 		PLString pls;
 		while (i < len) {
-			if (!isblank(line[i]))
-				pls.PLFile[p++] = line[i++];
-			else {
+			if (!isblank(line[i])) {
+				if (p < pls.PLFile.Size) pls.PLFile[p++] = line[i];
+				i++;
+			} else {
 				SKIP_BLANKS
 				break;
 			}

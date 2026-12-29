@@ -526,6 +526,10 @@ Holder<Action> GenerateAction(std::string actionString)
 		str = actionsTable->GetStringIndex(i).c_str() + len;
 		actionID = static_cast<unsigned short>(actionsTable->GetValueIndex(i));
 	}
+	if (actionID >= MAX_ACTIONS) {
+		Log(ERROR, "GameScript", "Scripting action '{}' has a too high ID: {}", actionString, actionID);
+		return nullptr;
+	}
 	action = GenerateActionCore(src, str, actionID);
 	if (!action) {
 		Log(ERROR, "GameScript", "Malformed scripting action: '{}'", actionString);
